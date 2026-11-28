@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abdallah Almogbel's portfolio featuring computer vision and data engineering projects.">
+  <title>Abdallah Almogbel — Portfolio</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="intro">
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">🌙</button>
+
+    <h1>Abdallah Almogbel</h1>
+<p class="tagline">I can provide the better decision with the right data</p><div class="visitor-panel">
+  <p id="visitor-greeting" role="status" aria-live="polite"></p>
+
+  <form id="visitor-form" class="visitor-form">
+    <label for="visitor-name">What should I call you?</label>
+
+    <input
+      id="visitor-name"
+      type="text"
+      autocomplete="given-name"
+      maxlength="50"
+      required
+    >
+
+    <button class="filter-button" type="submit">Save name</button>
+  </form>
+
+  <button
+    id="change-visitor-name"
+    class="filter-button"
+    type="button"
+    hidden
+  >
+    Change name
+  </button>
+</div>
+
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="visit-timer">
+  Time on site: <span id="visit-time">00:00</span>
+</p>
+  </header>
+
+  <main>
+    <section id="about" class="reveal-section">
+      <h2>About</h2>
+      <p>A computer science undergraduate at KFUPM interested in data science and machine learning. Planning on specializing in artificial intelligence and machine learning in my bachelor's degree.</p>
+    </section>
+
+    <section id="projects" class="reveal-section">
+      <h2>Projects</h2>
+      <p class="section-intro">Explore the projects using a category filter or search for a keyword.</p>
+
+      <div class="projects-toolbar">
+        <div class="filter-group" role="group" aria-label="Filter projects by category">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All Projects</button>
+          <button class="filter-button" type="button" data-filter="computer-vision" aria-pressed="false">Computer Vision</button>
+          <button class="filter-button" type="button" data-filter="data-engineering" aria-pressed="false">Data Engineering</button>
+          <button class="filter-button" type="button"data-filter="github" aria-pressed="false">GitHub Repositories</button>
+        </div>
+
+        <div class="search-control">
+          <label for="project-search">Search projects</label>
+          <input id="project-search" type="search" placeholder="Search by name or description..." autocomplete="off">
+        </div>
+        <div class="sort-control">
+          <label for="project-sort">Sort projects</label>
+
+          <select id="project-sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+        <div class="level-control">
+  <label for="project-level">Project level</label>
+
+  <select id="project-level">
+    <option value="all">All levels</option>
+    <option value="beginner">Beginner</option>
+    <option value="advanced">Advanced</option>
+  </select>
+</div>
+      </div>
+      <p id="level-message" class="level-message" role="status" aria-live="polite">
+  Showing projects of all levels.
+</p>
+      <div class="github-feedback">
+        <p id="github-status" role="status" aria-live="polite">
+          Loading GitHub repositories…
+        </p>
+
+        <button id="github-retry" class="filter-button" type="button" hidden>
+          Retry
+        </button>
+      </div>
+      <div class="projects-grid" id="projects-grid">
+
+        <article class="project reveal-card"
+         data-category="computer-vision"
+         data-name="ANPR"
+         data-date="2025-06-01"
+         data-level="advanced">         
+<img
+  src="assets/images/anpr.webp"
+  alt="Screenshot of the ANPR license plate reader project"
+  width="547"
+  height="365"
+  loading="lazy"
+  decoding="async"
+>          <div class="project-content">
+            <p class="project-category">Computer Vision</p>
+            <h3>ANPR</h3>
+            <p>Created a Python project that turns a camera into a license plate reader, utilizing a Roboflow model.</p>
+          </div>
+        </article>
+
+<article class="project reveal-card"
+         data-category="data-engineering"
+         data-name="X.com ETL Pipeline"
+         data-date="2025-08-15"
+         data-level="beginner">
+<img
+  src="assets/images/etl.jpg"
+  alt="Screenshot of the X.com ETL pipeline project"
+  width="597"
+  height="335"
+  loading="lazy"
+  decoding="async"
+>          <div class="project-content">
+            <p class="project-category">Data Engineering</p>
+            <h3>X.com ETL Pipeline</h3>
+            <p>Built a Python ETL data pipeline that takes tweets and turns them into structured data.</p>
+          </div>
+        </article>
+      </div>
+
+<p id="no-projects" class="empty-state" role="status" hidden>
+  No projects match your search, category, and level.
+  Try another keyword or select “All Projects” and “All levels.”
+</p>    </section>
+
+    <section id="contact" class="reveal-section">
+      <h2>Contact</h2>
+      <p class="section-intro">Use this demo form to check your contact details. It does not send email.</p>
+
+      <form id="contact-form" novalidate>
+        <div class="form-field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+          <p class="field-error" id="name-error" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="field-error" id="email-error" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea
+  id="message"
+  name="message"
+  rows="5"
+  required
+  aria-describedby="message-counter message-error"
+></textarea>
+
+<p id="message-counter" class="character-counter">
+  0 characters — minimum 10.
+</p>
+
+<p class="field-error" id="message-error" hidden></p>
+        </div>
+
+        <p id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+<button class="submit-button" type="submit" disabled>
+  Check and Submit
+</button>      </form>
+    </section>
+  </main>
+
+</body>
+</html>

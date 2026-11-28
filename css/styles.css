@@ -1,0 +1,632 @@
+:root {
+  color-scheme: dark;
+  --bg-color: #0f172a;
+  --surface-color: #16213a;
+  --text-color: #c9d4f8;
+  --muted-color: #a8b5d9;
+  --accent-color: #a2a7f3;
+  --on-accent-color: #10152c;
+  --border-color: #465474;
+  --font-main: Arial, Helvetica, sans-serif;
+  --shadow-color: rgb(0 0 0 / 22%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body[data-theme="light"] {
+  color-scheme: light;
+  --bg-color: #f4f6ff;
+  --surface-color: #ffffff;
+  --text-color: #202744;
+  --muted-color: #525d7a;
+  --accent-color: #4f46e5;
+  --on-accent-color: #ffffff;
+  --border-color: #c9d0e3;
+  --shadow-color: rgb(22 34 67 / 12%);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+.intro {
+  position: relative;
+  padding: 3.5rem 1.25rem 2rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--surface-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.25s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(12deg) scale(1.05);
+}
+
+.intro h1 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.2;
+}
+
+.intro .tagline {
+  max-width: 34rem;
+  margin: 0 auto;
+  color: var(--muted-color);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.intro nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.intro nav a {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--text-color);
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.intro nav a:hover {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+  background-color: var(--surface-color);
+}
+
+main {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+main section {
+  margin-bottom: 3.5rem;
+  scroll-margin-top: 1.5rem;
+}
+
+main section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+main section p {
+  max-width: 72ch;
+}
+
+.section-intro {
+  margin-bottom: 1.25rem;
+  color: var(--muted-color);
+}
+
+.projects-toolbar {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-button,
+.submit-button {
+  padding: 0.65rem 0.95rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--surface-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.filter-button:hover,
+.submit-button:hover {
+  border-color: var(--accent-color);
+  transform: translateY(-1px);
+}
+
+.filter-button[aria-pressed="true"] {
+  border-color: var(--accent-color);
+  background: var(--accent-color);
+  color: var(--on-accent-color);
+  font-weight: 700;
+}
+
+.search-control,
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.search-control label,
+.form-field label {
+  font-weight: 700;
+}
+
+.search-control input,
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--surface-color);
+  color: var(--text-color);
+}
+
+.search-control input::placeholder,
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--muted-color);
+  opacity: 0.9;
+}
+
+.form-field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.project {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 0.8rem;
+  background: var(--surface-color);
+  box-shadow: 0 0.4rem 1.3rem var(--shadow-color);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.25s ease;
+}
+
+.project:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
+  box-shadow: 0 0.8rem 1.8rem var(--shadow-color);
+}
+
+.project img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.project-content {
+  padding: 1rem;
+}
+
+.project-category {
+  margin-bottom: 0.35rem;
+  color: var(--accent-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.project h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.empty-state {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px dashed var(--border-color);
+  border-radius: 0.5rem;
+  color: var(--muted-color);
+}
+
+.empty-state[hidden],
+.field-error[hidden],
+.form-feedback[hidden] {
+  display: none;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 560px;
+}
+
+.field-error {
+  color: #ff8b8b;
+  font-size: 0.9rem;
+}
+
+body[data-theme="light"] .field-error {
+  color: #b42318;
+}
+
+[aria-invalid="true"] {
+  border-color: #e5484d !important;
+}
+
+.form-feedback {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--surface-color);
+}
+
+.form-feedback.is-error {
+  border-color: #e5484d;
+}
+
+.form-feedback.is-success {
+  border-color: #2f9e66;
+}
+
+.submit-button {
+  border-color: var(--accent-color);
+  background: var(--accent-color);
+  color: var(--on-accent-color);
+  font-weight: 700;
+}
+
+/* Fade-in reveal is activated only when JavaScript and IntersectionObserver are available. */
+/* The reveal uses `translate` (not `transform`) so it does not clash with the card's hover lift. */
+.js-reveal-enabled .reveal-section,
+.js-reveal-enabled .reveal-card {
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity 0.55s ease, translate 0.55s ease;
+}
+
+/* Cards repeat their own hover/theme transitions here, because this rule is more specific than `.project`. */
+.js-reveal-enabled .reveal-card {
+  transition:
+    opacity 0.55s ease,
+    translate 0.55s ease,
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.25s ease;
+}
+
+.js-reveal-enabled .reveal-section.is-visible,
+.js-reveal-enabled .reveal-card.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (min-width: 600px) {
+  .projects-toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
+    align-items: end;
+  }
+}
+
+@media (min-width: 768px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  main {
+    padding: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .intro {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex: 0 0 35%;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 3rem;
+    border-right: 1px solid var(--border-color);
+    border-bottom: 0;
+    text-align: left;
+  }
+
+  .intro .tagline {
+    margin-left: 0;
+  }
+
+  .intro nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  main {
+    flex: 1 1 65%;
+    width: 65%;
+    max-width: 1100px;
+    padding: 3rem clamp(1.5rem, 4vw, 4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* GitHub loading messages and retry button */
+.github-feedback {
+  margin-bottom: 1.25rem;
+  color: var(--muted-color);
+}
+
+.github-feedback button {
+  margin-top: 0.6rem;
+}
+
+#github-retry[hidden],
+.project[hidden] {
+  display: none;
+}
+
+#github-retry:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+/* GitHub cards */
+.repository-banner {
+  display: grid;
+  place-items: center;
+  height: 190px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-color);
+  color: var(--accent-color);
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.github-project h3,
+.github-project p {
+  overflow-wrap: anywhere;
+}
+
+.github-project a {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.github-project a:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+.repository-meta {
+  margin-top: 0.8rem;
+  color: var(--muted-color);
+  font-size: 0.85rem;
+}
+
+
+
+.sort-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sort-control label {
+  font-weight: 700;
+}
+
+.sort-control select {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sort-control select:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+/* Filters occupy one row; search and sort share the next on wider screens. */
+@media (min-width: 600px) {
+  .projects-toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 0.6fr);
+  }
+
+  .filter-group {
+    grid-column: 1 / -1;
+  }
+}
+
+
+.level-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.level-control label {
+  font-weight: 700;
+}
+
+.level-control select {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.level-control select:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+.level-message {
+  margin-bottom: 1rem;
+  color: var(--muted-color);
+}
+
+
+.visitor-panel {
+  width: 100%;
+  max-width: 24rem;
+  margin-top: 1.5rem;
+}
+
+.visitor-panel p {
+  overflow-wrap: anywhere;
+}
+
+.visitor-form {
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.visitor-form label {
+  font-weight: 700;
+}
+
+.visitor-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font: inherit;
+}
+
+#change-visitor-name {
+  margin-top: 0.6rem;
+}
+
+#visitor-form[hidden],
+#change-visitor-name[hidden] {
+  display: none;
+}
+
+.character-counter {
+  color: var(--muted-color);
+  font-size: 0.85rem;
+}
+
+.submit-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+.visit-timer {
+  margin-top: 1rem;
+  color: var(--muted-color);
+  font-size: 0.85rem;
+}
+
+#visit-time {
+  font-variant-numeric: tabular-nums;
+}
+
+main,
+.search-control,
+.sort-control,
+.level-control,
+.form-field {
+  min-width: 0;
+}
+
+input,
+textarea,
+select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.project h3,
+.project p,
+.visitor-panel p {
+  overflow-wrap: anywhere;
+}
