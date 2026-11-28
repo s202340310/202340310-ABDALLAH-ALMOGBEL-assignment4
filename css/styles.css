@@ -489,7 +489,8 @@ body[data-theme="light"] .field-error {
 }
 
 #visitor-form[hidden],
-#change-visitor-name[hidden] {
+#change-visitor-name[hidden],
+#cancel-visitor-name[hidden] {
   display: none;
 }
 

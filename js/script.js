@@ -821,6 +821,7 @@ const visitorForm = document.getElementById('visitor-form');
 const visitorNameInput = document.getElementById('visitor-name');
 const visitorGreeting = document.getElementById('visitor-greeting');
 const changeVisitorName = document.getElementById('change-visitor-name');
+const cancelVisitorName = document.getElementById('cancel-visitor-name');
 
 let visitorName = '';
 
@@ -828,6 +829,7 @@ function showVisitorGreeting() {
   visitorGreeting.textContent = `Welcome back, ${visitorName}!`;
   visitorForm.hidden = true;
   changeVisitorName.hidden = false;
+  cancelVisitorName.hidden = true;
 }
 
 try {
@@ -874,11 +876,21 @@ visitorNameInput.addEventListener('input', () => {
 changeVisitorName.addEventListener('click', () => {
   visitorForm.hidden = false;
   changeVisitorName.hidden = true;
+  cancelVisitorName.hidden = false;
 
   visitorNameInput.value = visitorName;
   visitorNameInput.setCustomValidity('');
   visitorNameInput.focus();
   visitorNameInput.select();
+});
+
+cancelVisitorName.addEventListener('click', () => {
+  visitorForm.hidden = true;
+  changeVisitorName.hidden = false;
+  cancelVisitorName.hidden = true;
+
+  visitorNameInput.value = visitorName;
+  visitorNameInput.setCustomValidity('');
 });
 
 // Visit timer: count visible-tab time rather than interval callbacks.
