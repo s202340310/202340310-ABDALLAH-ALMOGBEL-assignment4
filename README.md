@@ -1,67 +1,73 @@
-# Portfolio Website — Assignment 3 (Advanced Functionality)
+# Portfolio Website — Assignment 4
 
 ## Project Description
 
-This is my personal portfolio website, built with plain HTML, CSS, and JavaScript. It builds on [Assignment 2](https://github.com/s202340310/202340310-ABDALLAH-ALMOGBEL-assignment2) by adding API integration, more advanced project controls, saved visitor preferences, and performance improvements.
+This is my personal portfolio website, built with HTML, CSS, and JavaScript. It builds on Assignment 3 by adding an interactive data-processing demonstration, improving the responsive design and error handling, and publishing the website through GitHub Pages.
 
-The website has three sections: **About**, **Projects**, and **Contact**. It displays my manual project cards alongside public repositories fetched from GitHub.
+The portfolio introduces my interests in data science and machine learning, presents my projects, and displays public repositories from my GitHub account.
 
-## Features Added in Assignment 3
+Its main sections are **About**, **Projects**, **Data Pipeline**, and **Contact**.
+
+## Live Website
+
+[Visit my portfolio](https://s202340310.github.io/202340310-ABDALLAH-ALMOGBEL-assignment4/)
+
+## Features
 
 | Area | Feature |
 |---|---|
-| API integration | Fetches public GitHub repositories and displays them as project cards |
-| Error handling | Loading message, empty-results message, friendly API errors, and a retry button with a rate-limit cooldown |
-| Complex logic | Category filtering, live search, level selection, and sorting work together |
-| Project sorting | Sorts projects by newest, oldest, or name A–Z |
-| Conditional content | Shows projects based on the selected level and displays a matching-results message |
-| Form validation | Checks name length, email format, and message length before enabling submission |
-| Character counter | Displays the message length while typing |
-| State management | Remembers the visitor’s name, category filter, sort order, and theme |
-| Visit timer | Displays time spent with the tab visible and pauses when the tab is hidden |
-| Performance | Caches GitHub results for 15 minutes and loads JavaScript using `defer` |
-| Responsive design | Adjusts the layout for smaller screens and provides larger touch targets |
-| AI assistance | See [`docs/ai-usage-report.md`](docs/ai-usage-report.md) |
+| Project showcase | Manual cards for my ANPR and X.com ETL Pipeline projects |
+| GitHub integration | Public repositories loaded through the GitHub API |
+| Project controls | Combined category filtering, search, level selection, and sorting |
+| Innovation | Interactive demonstration of cleaning text, creating structured records, and generating insights |
+| Themes | Dark and light themes with a saved preference |
+| Visitor greeting | Saves a visitor's name and restores it after refreshing |
+| Contact form | Client-side validation, field errors, and a character counter |
+| Error handling | API loading messages, timeout handling, retry behavior, and storage-failure feedback |
+| Visit timer | Tracks time while the browser tab is visible |
+| Responsive design | Layout adjustments for phones, tablets, and desktop screens |
+| Accessibility | Labeled controls, visible keyboard focus, status messages, and reduced-motion support |
 
-## How to Use the Features
+## Interactive Data Pipeline
 
-- **Theme:** click the 🌙 / ☀️ button to switch between dark and light themes. The website remembers the selection in the same browser.
-- **Visitor name:** enter your name to display a welcome message. Use **Change name** to update it. The saved name is restored after refreshing.
-- **Filter projects:** select All Projects, Computer Vision, Data Engineering, or GitHub Repositories.
-- **Search projects:** type a keyword to search the text displayed on the cards.
-- **Sort projects:** choose Newest first, Oldest first, or Name A–Z. Date sorting uses the assigned dates for manual projects and creation dates for GitHub repositories.
-- **Project level:** choose All levels, Beginner, or Advanced. Repository levels are assigned manually in the JavaScript. Unclassified repositories appear only under All levels.
-- **Combined controls:** category, search, level, and sorting work together. The category filter and sort order are remembered after refreshing.
-- **GitHub repositories:** public repositories load automatically. If loading fails, a message explains the problem and a retry button appears. When GitHub rate-limits requests, the button waits for the cooldown to finish.
-- **Contact form:** enter a name containing at least two letters, an email with a dot in its domain, and a message containing at least 10 characters. Leading and trailing whitespace is excluded from the message count. The submit button stays disabled until all fields are valid.
-- **Visit timer:** the header shows time on the site in minutes and seconds. It pauses while the tab is hidden and resets after refreshing.
-- **Navigation:** the About, Projects, and Contact links move to their matching sections.
+The **From Text to Insights** section reflects my interest in data engineering.
 
-The contact form is a demonstration. It validates the input and displays a confirmation but does not send email.
+Visitors process six fictional student posts through four stages:
 
-## Setup Instructions (Run Locally)
+1. **Raw text:** view the original posts.
+2. **Cleaned text:** remove links and hashtag symbols, normalize case and whitespace, and remove duplicate posts.
+3. **Structured records:** organize the cleaned text into records containing an ID, topics, and a rule-based sentiment label.
+4. **Insights:** display summary metrics and charts calculated from the records.
 
-No package installation or build tools are needed.
+The demonstration runs entirely in the browser. It uses predefined keyword rules, not an AI model, and does not collect real student feedback or fetch posts from X.com.
 
-1. Download the repository as a ZIP from GitHub and extract it.
-2. Open the extracted project folder in VS Code.
-3. Install the **Live Server** extension if it is not already installed.
+## Run Locally
+
+No package installation, framework, or build process is required.
+
+### Option 1: VS Code Live Server
+
+1. Download the repository as a ZIP and extract it, or clone the repository.
+2. Open the project folder in VS Code.
+3. Install the **Live Server** extension if needed.
 4. Right-click `index.html` and choose **Open with Live Server**.
-5. Open the local address provided by Live Server in your browser.
+5. Open the local address provided by the extension.
 
-An internet connection is needed to fetch GitHub repositories when no valid cached results are available.
+### Option 2: Python
 
-You can also serve the project using Python if it is installed. Open a terminal in the project folder and run:
+If Python is installed, open a terminal in the project folder and run:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open:
+Open:
 
 ```text
 http://localhost:8000
 ```
+
+An internet connection is needed to load GitHub repositories when no valid cached results are available.
 
 ## Project Structure
 
@@ -74,40 +80,46 @@ http://localhost:8000
 │   └── script.js
 ├── assets/
 │   └── images/
+│       ├── anpr.webp
+│       └── etl.jpg
 ├── docs/
 │   ├── ai-usage-report.md
 │   └── technical-documentation.md
+├── presentation/
 └── .gitignore
 ```
 
-## Technical Summary
+## Performance Results
 
-- **HTML:** page content, navigation, manual project cards, project controls, visitor greeting, contact form, and timer.
-- **CSS:** responsive layouts using Grid and Flexbox, theme colors, card styling, validation feedback, and animations.
-- **JavaScript:** GitHub API requests, card creation, combined filtering and sorting, form validation, saved preferences, caching, and the visit timer.
-- **GitHub API:** retrieves public repositories for `s202340310`. No API token is required.
-- **Local storage:** stores the theme, visitor name, category filter, sort order, and cached repository data. Storage operations use `try/catch` so the features can still work if storage is unavailable.
-- **Caching:** successful GitHub results are reused for 15 minutes. Once the cache expires, the next load fetches fresh data.
-- **Accessibility:** labeled controls, visible keyboard focus, field error messages, status messages, and reduced-motion support.
+A supplied Lighthouse run recorded:
 
-More implementation details and testing information belong in [`docs/technical-documentation.md`](docs/technical-documentation.md).
+| Category | Score |
+|---|---:|
+| Performance | 99 |
+| Accessibility | 100 |
+| Best Practices | 96 |
+| SEO | 100 |
+
+These are results from one run, not guaranteed scores for every device or browser. The report included browser-extension activity and a console-error warning. The results were recorded before the final code cleanup.
 
 ## Known Limitations
 
-- The contact form has no backend, so it does not send or save messages.
-- Only public GitHub repositories are displayed.
-- GitHub may temporarily rate-limit requests.
-- Cached repository information may be up to 15 minutes old.
-- Project levels are assigned manually rather than determined automatically.
-- Saved preferences are specific to the browser and site address. They do not sync across devices.
-- If browser storage is blocked, features still work during the current page view, but their saved values may not persist.
-- Search text and the selected project level are not saved after refreshing.
-- The visit timer measures visible-tab time, not whether the visitor is actively interacting.
+- The contact form validates input but does not send or save messages.
+- The pipeline uses fixed fictional samples and simple keyword rules.
+- Sentiment rules do not understand context, sarcasm, or negation.
+- GitHub repository loading depends on network access and API availability.
+- Repository levels are assigned manually.
+- Saved preferences are specific to the browser and site origin.
+- Search text, project level, and pipeline progress are not saved after refreshing.
+- The website does not provide an offline installation or service worker.
+- Compatibility with older browsers is not guaranteed.
+
+See [Technical Documentation](docs/technical-documentation.md) for implementation details, testing notes, and a short user guide.
 
 ## AI Use Summary
 
-I used ChatGPT to plan the assignment and get code suggestions and explanations for GitHub API integration, combined project controls, local storage, contact-form validation, and the visit timer.
+I used ChatGPT to help plan Assignment 4, develop and explain the interactive pipeline, review responsive styles and error handling, interpret Lighthouse results, review code, and draft documentation.
 
-ChatGPT also helped review my JavaScript and CSS, identify a problem with the project-filter button selector, suggest performance improvements, interpret Lighthouse results, and draft documentation.
+AI assistance supported development; the website itself does not contain an AI model or call an AI service.
 
-The detailed usage log, review and modification notes, and required declaration are documented in [`docs/ai-usage-report.md`](docs/ai-usage-report.md). Full conversations and intermediate AI-generated artifacts are submitted separately in the AI Evidence ZIP.
+The detailed usage log and declaration belong in [AI Usage Report](docs/ai-usage-report.md). Full conversations and original AI-generated artifacts are submitted separately as AI evidence.
