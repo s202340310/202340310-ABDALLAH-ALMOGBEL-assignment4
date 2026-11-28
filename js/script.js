@@ -1,3 +1,4 @@
+// Explain storage failures without disabling the rest of the page.
 function showStorageNotice() {
   const notice = document.getElementById('storage-notice');
 
@@ -11,6 +12,7 @@ function showStorageNotice() {
 
   notice.hidden = false;
 }
+
 // Internal navigation: respect the visitor's reduced-motion preference.
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (event) => {
@@ -62,8 +64,8 @@ function applyTheme(theme, savePreference = false) {
         useLightTheme ? 'light' : 'dark'
       );
     } catch {
-  showStorageNotice();
-}
+      showStorageNotice();
+    }
   }
 }
 
@@ -77,7 +79,6 @@ try {
 
 themeToggle.addEventListener('click', () => {
   const currentTheme = body.getAttribute('data-theme');
-
   applyTheme(currentTheme === 'light' ? 'dark' : 'light', true);
 });
 
@@ -110,9 +111,9 @@ function saveProjectPreferences() {
       PROJECT_PREFERENCES_KEY,
       JSON.stringify(preferences)
     );
- } catch {
-  showStorageNotice();
-}
+  } catch {
+    showStorageNotice();
+  }
 }
 
 function restoreProjectPreferences() {
@@ -151,13 +152,13 @@ function restoreProjectPreferences() {
     if (validSort) {
       projectSort.value = preferences.sort;
     }
- } catch (error) {
-  if (!(error instanceof SyntaxError)) {
-    showStorageNotice();
-  }
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) {
+      showStorageNotice();
+    }
 
-  // Keep default preferences if the saved data cannot be read.
-}
+    // Keep default preferences if the saved data cannot be read.
+  }
 }
 
 function compareProjectNames(cardA, cardB) {
@@ -246,11 +247,13 @@ function updateProjects() {
   });
 
   projectsGrid.append(sortedCards);
-const repositoriesLoading =
-  projectsGrid.getAttribute('aria-busy') === 'true';
 
-noProjectsMessage.hidden =
-  visibleCount > 0 || repositoriesLoading;
+  const repositoriesLoading =
+    projectsGrid.getAttribute('aria-busy') === 'true';
+
+  noProjectsMessage.hidden =
+    visibleCount > 0 || repositoriesLoading;
+
   const levelText = selectedLevel === 'all'
     ? 'Showing projects of all levels.'
     : `Showing ${selectedLevel} projects.`;
@@ -596,13 +599,13 @@ function readGitHubCache() {
 
     return valid ? cache.repositories : null;
   } catch (error) {
-  if (!(error instanceof SyntaxError)) {
-    showStorageNotice();
-  }
+    if (!(error instanceof SyntaxError)) {
+      showStorageNotice();
+    }
 
-  // Fetch normally if storage is blocked or JSON is invalid.
-  return null;
-}
+    // Fetch normally if storage is blocked or JSON is invalid.
+    return null;
+  }
 }
 
 function saveGitHubCache(repositories) {
@@ -624,8 +627,8 @@ function saveGitHubCache(repositories) {
       })
     );
   } catch {
-  showStorageNotice();
-}
+    showStorageNotice();
+  }
 }
 
 function displayGitHubRepositories(repositories) {
@@ -641,11 +644,15 @@ function displayGitHubRepositories(repositories) {
   });
 
   projectsGrid.append(cards);
-  updateProjects();
 
   githubStatus.textContent = repositories.length
     ? `${repositories.length} public GitHub repositories loaded.`
     : 'No public GitHub repositories to show yet.';
+}
+
+// GitHub may omit text fields or return null for them.
+function isOptionalText(value) {
+  return value == null || typeof value === 'string';
 }
 
 async function loadGitHubRepositories() {
@@ -692,12 +699,12 @@ async function loadGitHubRepositories() {
         const details = await response.json().catch(() => ({}));
 
         if (response.status === 404) {
-  throw new Error(
-    'The GitHub profile could not be found. ' +
-    'The portfolio owner needs to check the configured username. ' +
-    'The featured projects are still available under All Projects.'
-  );
-}
+          throw new Error(
+            'The GitHub profile could not be found. ' +
+            'The portfolio owner needs to check the configured username. ' +
+            'The featured projects are still available under All Projects.'
+          );
+        }
 
         const rateLimited =
           response.status === 429 ||
@@ -737,34 +744,30 @@ async function loadGitHubRepositories() {
 
       const data = await response.json();
 
-      const optionalText = (value) => {
-  return value == null || typeof value === 'string';
-};
-
-if (
-  !Array.isArray(data) ||
-  data.some((repo) => {
-    return (
-      !repo ||
-      typeof repo.name !== 'string' ||
-      !repo.name.trim() ||
-      !optionalText(repo.description) ||
-      !optionalText(repo.language) ||
-      !optionalText(repo.created_at) ||
-      (
-        repo.stargazers_count != null &&
-        (
-          !Number.isFinite(repo.stargazers_count) ||
-          repo.stargazers_count < 0
-        )
-      )
-    );
-  })
-) {
-  throw new Error(
-    'GitHub returned data that could not be displayed. Please try again.'
-  );
-}
+      if (
+        !Array.isArray(data) ||
+        data.some((repo) => {
+          return (
+            !repo ||
+            typeof repo.name !== 'string' ||
+            !repo.name.trim() ||
+            !isOptionalText(repo.description) ||
+            !isOptionalText(repo.language) ||
+            !isOptionalText(repo.created_at) ||
+            (
+              repo.stargazers_count != null &&
+              (
+                !Number.isFinite(repo.stargazers_count) ||
+                repo.stargazers_count < 0
+              )
+            )
+          );
+        })
+      ) {
+        throw new Error(
+          'GitHub returned data that could not be displayed. Please try again.'
+        );
+      }
 
       repositories.push(...data);
 
@@ -802,6 +805,8 @@ if (
     clearTimeout(timeout);
     githubLoading = false;
     projectsGrid.setAttribute('aria-busy', 'false');
+
+    // Apply project controls once after loading succeeds or fails.
     updateProjects();
   }
 }
@@ -854,9 +859,9 @@ visitorForm.addEventListener('submit', (event) => {
 
   try {
     localStorage.setItem(VISITOR_NAME_KEY, visitorName);
- } catch {
-  showStorageNotice();
-}
+  } catch {
+    showStorageNotice();
+  }
 
   showVisitorGreeting();
   changeVisitorName.focus();
@@ -933,8 +938,8 @@ window.addEventListener('pageshow', startVisitTimer);
 
 startVisitTimer();
 
-
 // Interactive ETL demo: fictional posts processed locally using simple rules.
+// This function keeps pipeline variables separate from the rest of the page.
 (() => {
   const pipeline = document.getElementById('pipeline');
 
@@ -960,16 +965,16 @@ startVisitTimer();
     stageContent.querySelectorAll('.pipeline-post'),
     (post) => post.textContent
   );
-  
-  if (!rawPosts.some((post) => post.trim())) {
-  stageExplanation.textContent =
-    'No sample posts are available. Add sample posts to run this demonstration.';
 
-  status.textContent = 'The pipeline needs sample data before it can start.';
-  nextButton.disabled = true;
-  resetButton.disabled = true;
-  return;
-}
+  if (!rawPosts.some((post) => post.trim())) {
+    stageExplanation.textContent =
+      'No sample posts are available. Add sample posts to run this demonstration.';
+
+    status.textContent = 'The pipeline needs sample data before it can start.';
+    nextButton.disabled = true;
+    resetButton.disabled = true;
+    return;
+  }
 
   const positiveWords = new Set([
     'amazing',
@@ -1042,7 +1047,6 @@ startVisitTimer();
 
   function detectSentiment(text) {
     const words = text.match(/[a-z]+/g) || [];
-
     let score = 0;
 
     words.forEach((word) => {
@@ -1120,7 +1124,6 @@ startVisitTimer();
 
     records.forEach((record) => {
       const row = createElement('tr');
-
       const idCell = createElement('th', '', record.id);
       idCell.scope = 'row';
 
@@ -1218,6 +1221,7 @@ startVisitTimer();
       })
     );
 
+    // Count duplicates separately from posts that became empty after cleaning.
     const nonEmptyCount = rawPosts
       .map(cleanPost)
       .filter((post) => post.length > 0)
@@ -1346,20 +1350,20 @@ startVisitTimer();
     }
 
     if (currentStage === 0) {
-  cleanedPosts = cleanPosts(rawPosts);
+      cleanedPosts = cleanPosts(rawPosts);
 
-  if (cleanedPosts.length === 0) {
-    stageExplanation.textContent =
-      'Cleaning removed all content. The samples need text beyond links ' +
-      'or whitespace before records can be created.';
+      if (cleanedPosts.length === 0) {
+        stageExplanation.textContent =
+          'Cleaning removed all content. The samples need text beyond links ' +
+          'or whitespace before records can be created.';
 
-    status.textContent = 'No usable text remained after cleaning.';
-    nextButton.disabled = true;
-    resetButton.disabled = false;
-    resetButton.focus();
-    return;
-  }
-}
+        status.textContent = 'No usable text remained after cleaning.';
+        nextButton.disabled = true;
+        resetButton.disabled = false;
+        resetButton.focus();
+        return;
+      }
+    }
 
     if (currentStage === 1) {
       records = structurePosts(cleanedPosts);

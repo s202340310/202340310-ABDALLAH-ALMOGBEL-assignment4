@@ -1,3 +1,4 @@
+/* Theme colors */
 :root {
   color-scheme: dark;
   --bg-color: #0f172a;
@@ -27,7 +28,6 @@ body {
   color: var(--text-color);
   font-family: var(--font-main);
   line-height: 1.6;
-  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 body[data-theme="light"] {
@@ -42,6 +42,7 @@ body[data-theme="light"] {
   --shadow-color: rgb(22 34 67 / 12%);
 }
 
+/* Shared controls and keyboard focus */
 button,
 input,
 textarea {
@@ -63,6 +64,20 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
+button,
+.sort-control select,
+.level-control select {
+  min-height: 44px;
+}
+
+input,
+textarea,
+select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Header and navigation */
 .intro {
   position: relative;
   padding: 3.5rem 1.25rem 2rem;
@@ -81,7 +96,7 @@ textarea:focus-visible {
   background: var(--surface-color);
   color: var(--text-color);
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.25s ease;
+  transition: transform 0.2s ease;
 }
 
 .theme-toggle:hover {
@@ -111,12 +126,15 @@ textarea:focus-visible {
 }
 
 .intro nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 0.45rem 0.9rem;
   border: 1px solid var(--border-color);
   border-radius: 999px;
   color: var(--text-color);
   text-decoration: none;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .intro nav a:hover {
@@ -125,6 +143,7 @@ textarea:focus-visible {
   background-color: var(--surface-color);
 }
 
+/* Main layout */
 main {
   width: 100%;
   max-width: 1100px;
@@ -151,6 +170,15 @@ main section p {
   color: var(--muted-color);
 }
 
+main,
+.search-control,
+.sort-control,
+.level-control,
+.form-field {
+  min-width: 0;
+}
+
+/* Project controls */
 .projects-toolbar {
   display: grid;
   gap: 1rem;
@@ -171,7 +199,7 @@ main section p {
   background: var(--surface-color);
   color: var(--text-color);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .filter-button:hover,
@@ -217,11 +245,43 @@ main section p {
   opacity: 0.9;
 }
 
-.form-field textarea {
-  min-height: 8rem;
-  resize: vertical;
+/* Sort and level selectors share the same layout and appearance. */
+.sort-control,
+.level-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
 }
 
+.sort-control label,
+.level-control label {
+  font-weight: 700;
+}
+
+.sort-control select,
+.level-control select {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sort-control select:focus-visible,
+.level-control select:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+.level-message {
+  margin-bottom: 1rem;
+  color: var(--muted-color);
+}
+
+/* Project cards */
 .projects-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -235,7 +295,7 @@ main section p {
   border-radius: 0.8rem;
   background: var(--surface-color);
   box-shadow: 0 0.4rem 1.3rem var(--shadow-color);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.25s ease;
+  transition: transform 0.2s ease;
 }
 
 .project:hover {
@@ -270,6 +330,12 @@ main section p {
   font-size: 1.2rem;
 }
 
+.project h3,
+.project p,
+.visitor-panel p {
+  overflow-wrap: anywhere;
+}
+
 .empty-state {
   margin-top: 1rem;
   padding: 1rem;
@@ -284,11 +350,65 @@ main section p {
   display: none;
 }
 
+/* GitHub loading messages and repository cards */
+.github-feedback {
+  margin-bottom: 1.25rem;
+  color: var(--muted-color);
+}
+
+.github-feedback button {
+  margin-top: 0.6rem;
+}
+
+#github-retry[hidden],
+.project[hidden] {
+  display: none;
+}
+
+#github-retry:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.repository-banner {
+  display: grid;
+  place-items: center;
+  height: 190px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-color);
+  color: var(--accent-color);
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.github-project a {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.github-project a:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+.repository-meta {
+  margin-top: 0.8rem;
+  color: var(--muted-color);
+  font-size: 0.85rem;
+}
+
+/* Forms and validation */
 form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   max-width: 560px;
+}
+
+.form-field textarea {
+  min-height: 8rem;
+  resize: vertical;
 }
 
 .field-error {
@@ -326,237 +446,22 @@ body[data-theme="light"] .field-error {
   font-weight: 700;
 }
 
-/* Fade-in reveal is activated only when JavaScript and IntersectionObserver are available. */
-/* The reveal uses `translate` (not `transform`) so it does not clash with the card's hover lift. */
-.js-reveal-enabled .reveal-section,
-.js-reveal-enabled .reveal-card {
-  opacity: 0;
-  translate: 0 16px;
-  transition: opacity 0.55s ease, translate 0.55s ease;
-}
-
-/* Cards repeat their own hover/theme transitions here, because this rule is more specific than `.project`. */
-.js-reveal-enabled .reveal-card {
-  transition:
-    opacity 0.55s ease,
-    translate 0.55s ease,
-    transform 0.22s ease,
-    box-shadow 0.22s ease,
-    border-color 0.22s ease,
-    background-color 0.25s ease;
-}
-
-.js-reveal-enabled .reveal-section.is-visible,
-.js-reveal-enabled .reveal-card.is-visible {
-  opacity: 1;
-  translate: 0 0;
-}
-
-@media (min-width: 600px) {
-  .projects-toolbar {
-    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
-    align-items: end;
-  }
-}
-
-@media (min-width: 768px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-
-  main {
-    padding: 2.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    align-items: flex-start;
-  }
-
-  .intro {
-    position: sticky;
-    top: 0;
-    display: flex;
-    flex: 0 0 35%;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    min-height: 100vh;
-    padding: 3rem;
-    border-right: 1px solid var(--border-color);
-    border-bottom: 0;
-    text-align: left;
-  }
-
-  .intro .tagline {
-    margin-left: 0;
-  }
-
-  .intro nav {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  main {
-    flex: 1 1 65%;
-    width: 65%;
-    max-width: 1100px;
-    padding: 3rem clamp(1.5rem, 4vw, 4rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* GitHub loading messages and retry button */
-.github-feedback {
-  margin-bottom: 1.25rem;
-  color: var(--muted-color);
-}
-
-.github-feedback button {
-  margin-top: 0.6rem;
-}
-
-#github-retry[hidden],
-.project[hidden] {
-  display: none;
-}
-
-#github-retry:disabled {
-  opacity: 0.65;
-  cursor: wait;
+.submit-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
   transform: none;
 }
 
-/* GitHub cards */
-.repository-banner {
-  display: grid;
-  place-items: center;
-  height: 190px;
-  border-bottom: 1px solid var(--border-color);
-  background: var(--bg-color);
-  color: var(--accent-color);
-  font-size: 3rem;
-  font-weight: bold;
-}
-
-.github-project h3,
-.github-project p {
-  overflow-wrap: anywhere;
-}
-
-.github-project a {
-  color: var(--text-color);
-  text-decoration: none;
-}
-
-.github-project a:hover {
-  color: var(--accent-color);
-  text-decoration: underline;
-}
-
-.repository-meta {
-  margin-top: 0.8rem;
+.character-counter {
   color: var(--muted-color);
   font-size: 0.85rem;
 }
 
-
-
-.sort-control {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.sort-control label {
-  font-weight: 700;
-}
-
-.sort-control select {
-  width: 100%;
-  padding: 0.75rem 0.85rem;
-  border: 1px solid var(--border-color);
-  border-radius: 0.5rem;
-  background: var(--surface-color);
-  color: var(--text-color);
-  font: inherit;
-  cursor: pointer;
-}
-
-.sort-control select:focus-visible {
-  outline: 3px solid var(--accent-color);
-  outline-offset: 3px;
-}
-
-/* Filters occupy one row; search and sort share the next on wider screens. */
-@media (min-width: 600px) {
-  .projects-toolbar {
-    grid-template-columns: minmax(0, 1fr) minmax(150px, 0.6fr);
-  }
-
-  .filter-group {
-    grid-column: 1 / -1;
-  }
-}
-
-
-.level-control {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.level-control label {
-  font-weight: 700;
-}
-
-.level-control select {
-  width: 100%;
-  padding: 0.75rem 0.85rem;
-  border: 1px solid var(--border-color);
-  border-radius: 0.5rem;
-  background: var(--surface-color);
-  color: var(--text-color);
-  font: inherit;
-  cursor: pointer;
-}
-
-.level-control select:focus-visible {
-  outline: 3px solid var(--accent-color);
-  outline-offset: 3px;
-}
-
-.level-message {
-  margin-bottom: 1rem;
-  color: var(--muted-color);
-}
-
-
+/* Visitor greeting and visible-tab timer */
 .visitor-panel {
   width: 100%;
   max-width: 24rem;
   margin-top: 1.5rem;
-}
-
-.visitor-panel p {
-  overflow-wrap: anywhere;
 }
 
 .visitor-form {
@@ -588,18 +493,6 @@ body[data-theme="light"] .field-error {
   display: none;
 }
 
-.character-counter {
-  color: var(--muted-color);
-  font-size: 0.85rem;
-}
-
-.submit-button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
-}
-
-
 .visit-timer {
   margin-top: 1rem;
   color: var(--muted-color);
@@ -610,27 +503,30 @@ body[data-theme="light"] .field-error {
   font-variant-numeric: tabular-nums;
 }
 
-main,
-.search-control,
-.sort-control,
-.level-control,
-.form-field {
-  min-width: 0;
+/*
+ * Reveal is enabled only when JavaScript and IntersectionObserver are available.
+ * Separate translate and transform properties prevent reveal and hover conflicts.
+ */
+.js-reveal-enabled .reveal-section,
+.js-reveal-enabled .reveal-card {
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity 0.55s ease, translate 0.55s ease;
 }
 
-input,
-textarea,
-select {
-  min-width: 0;
-  max-width: 100%;
+/* Combine card reveal movement with the hover lift. */
+.js-reveal-enabled .reveal-card {
+  transition:
+    opacity 0.55s ease,
+    translate 0.55s ease,
+    transform 0.2s ease;
 }
 
-.project h3,
-.project p,
-.visitor-panel p {
-  overflow-wrap: anywhere;
+.js-reveal-enabled .reveal-section.is-visible,
+.js-reveal-enabled .reveal-card.is-visible {
+  opacity: 1;
+  translate: 0 0;
 }
-
 
 /* Interactive ETL demonstration */
 .pipeline-demo {
@@ -646,7 +542,6 @@ select {
   color: var(--muted-color);
 }
 
-/* Stage indicators */
 .pipeline-stages {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -692,7 +587,7 @@ select {
   color: var(--accent-color);
 }
 
-/* Output area */
+/* Pipeline output */
 .pipeline-output {
   min-width: 0;
   padding: 1rem;
@@ -742,7 +637,7 @@ select {
   overflow-wrap: anywhere;
 }
 
-/* Structured records: scroll inside the table on narrow screens. */
+/* Keep horizontal table scrolling inside the output area. */
 .pipeline-table-wrapper {
   max-width: 100%;
   overflow-x: auto;
@@ -786,7 +681,7 @@ select {
   min-width: 14rem;
 }
 
-/* Insights */
+/* Pipeline metrics and charts */
 .pipeline-metrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -850,16 +745,11 @@ select {
   font-size: 0.9rem;
 }
 
-/* Controls and progress feedback */
 .pipeline-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.25rem;
-}
-
-.pipeline-actions button {
-  min-height: 44px;
 }
 
 .pipeline-actions button:disabled {
@@ -874,77 +764,7 @@ select {
   font-size: 0.9rem;
 }
 
-@media (max-width: 399px) {
-  .pipeline-stages,
-  .pipeline-metrics {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pipeline-actions button {
-    width: 100%;
-  }
-}
-
-/* Use four stage columns only on wider screens. */
-@media (min-width: 1400px) {
-  .pipeline-stages {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .pipeline-stage {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-/* Slightly smaller side padding on tablets. */
-@media (min-width: 768px) and (max-width: 1023px) {
-  main {
-    padding: 2rem 1.5rem;
-  }
-}
-
-/* Let the sidebar scroll with the page on short desktop screens. */
-@media (min-width: 1024px) and (max-height: 800px) {
-  .intro {
-    position: static;
-  }
-}
-
-
-/* Consistent touch targets. */
-button,
-.sort-control select,
-.level-control select {
-  min-height: 44px;
-}
-
-.intro nav a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-}
-
-/* Add a clear keyboard outline to the visitor-name field. */
-.visitor-form input:focus-visible {
-  outline: 3px solid var(--accent-color);
-  outline-offset: 3px;
-}
-
-/* Avoid hover movement lingering after a tap on touchscreens. */
-@media (hover: none) {
-  .project:hover,
-  .filter-button:hover,
-  .submit-button:hover,
-  .theme-toggle:hover {
-    transform: none;
-  }
-}
-
-
-
-/* A quiet finish to the page. */
+/* Footer */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -970,24 +790,118 @@ button,
   text-decoration-thickness: 2px;
 }
 
+/* Responsive layouts */
+@media (max-width: 399px) {
+  .pipeline-stages,
+  .pipeline-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-/* Keep movement effects; apply theme and border colors immediately. */
-body,
-.intro nav a {
-  transition: none;
+  .pipeline-actions button {
+    width: 100%;
+  }
 }
 
-.theme-toggle,
-.filter-button,
-.submit-button,
-.project {
-  transition: transform 0.2s ease;
+/* Filters span both columns; the remaining controls follow in order. */
+@media (min-width: 600px) {
+  .projects-toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 0.6fr);
+    align-items: end;
+  }
+
+  .filter-group {
+    grid-column: 1 / -1;
+  }
 }
 
-/* Preserve the existing card reveal animation. */
-.js-reveal-enabled .reveal-card {
-  transition:
-    opacity 0.55s ease,
-    translate 0.55s ease,
-    transform 0.2s ease;
+@media (min-width: 768px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  main {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .intro {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex: 0 0 35%;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 3rem;
+    border-right: 1px solid var(--border-color);
+    border-bottom: 0;
+    text-align: left;
+  }
+
+  .intro .tagline {
+    margin-left: 0;
+  }
+
+  .intro nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  main {
+    flex: 1 1 65%;
+    width: 65%;
+    max-width: 1100px;
+    padding: 3rem clamp(1.5rem, 4vw, 4rem);
+  }
+}
+
+/* Let all sidebar content remain reachable on short desktop screens. */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .intro {
+    position: static;
+  }
+}
+
+@media (min-width: 1400px) {
+  .pipeline-stages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pipeline-stage {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Avoid hover movement lingering after a tap on touchscreens. */
+@media (hover: none) {
+  .project:hover,
+  .filter-button:hover,
+  .submit-button:hover,
+  .theme-toggle:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
