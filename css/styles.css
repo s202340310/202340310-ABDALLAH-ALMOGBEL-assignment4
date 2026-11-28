@@ -969,3 +969,25 @@ button,
 .site-footer a:hover {
   text-decoration-thickness: 2px;
 }
+
+
+/* Keep movement effects; apply theme and border colors immediately. */
+body,
+.intro nav a {
+  transition: none;
+}
+
+.theme-toggle,
+.filter-button,
+.submit-button,
+.project {
+  transition: transform 0.2s ease;
+}
+
+/* Preserve the existing card reveal animation. */
+.js-reveal-enabled .reveal-card {
+  transition:
+    opacity 0.55s ease,
+    translate 0.55s ease,
+    transform 0.2s ease;
+}
