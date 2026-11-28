@@ -148,8 +148,7 @@ artifacts/
     README.md
     technical-documentation.md
     ai-usage-report.md
-  A04-slides-original/
-    (the AI-created slides before my edits)
+  A04-slides-original.pdf
 ```
 
 - **A01** is the starter repository as the AI provided it.

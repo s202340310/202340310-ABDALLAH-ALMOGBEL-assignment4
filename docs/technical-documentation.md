@@ -444,7 +444,7 @@ The publishing steps used for this project are:
 
 ### 11.1 Manual Testing
 
-I read every AI-generated change before using it and tested the website in : -published website -integrated browser -browser through html file.
+I read every AI-generated change before using it and tested the website in : -published website(chrome) -integrated browser -browser through html file.
 
 | Feature | What I checked |
 |---|---|
@@ -452,10 +452,9 @@ I read every AI-generated change before using it and tested the website in : -pu
 | Project controls | I used the category filter, search, sorting, and level selection, alone and together, and the visible projects updated correctly. |
 | Visitor name | I saved a name, used Change name and Cancel, and refreshed the page. Cancel kept the previously saved name, and the saved name was restored after the refresh. |
 | Contact form | I tested empty, invalid, and valid input. Errors appeared, the submit button stayed disabled until the input was valid, and a valid submission showed the confirmation. |
-| GitHub cards and errors | The repository cards loaded and displayed correctly. With the network turned off, the page showed an error message instead of breaking. [If you tested Retry, add: "Turning the network back on and selecting Retry loaded the repositories."] || Theme and timer | The theme switch worked and the timer counted. |
+| GitHub cards and errors | The repository cards loaded and displayed correctly. With the network turned off, the page showed an error message instead of breaking. || Theme and timer | The theme switch worked and the timer counted. |
 | Console | No errors appeared in the Console during these checks. |
 
-Delete any row for something you did not test, and describe the results you actually saw.
 
 ### 11.2 Automated Checks
 
