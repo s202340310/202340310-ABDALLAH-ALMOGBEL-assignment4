@@ -1,111 +1,252 @@
-# AI Usage Report — Assignment 3
+# AI Usage Report — Assignment 4
 
 ## Tools Used & Use Cases
 
-- **ChatGPT (model: GPT 6 Astra)**
+### ChatGPT
+
+- **Model:** ____________________
+- **Conversation date:** 2026-11-28
 
 I used ChatGPT to:
 
-- Read the Assignment 3 requirements and review my Assignment 2 portfolio.
-- Plan the work in separate steps.
-- Package the existing Assignment 2 files into a starter ZIP without the `.git` folder.
-- Generate code suggestions for GitHub API integration, loading messages, error handling, and retry behavior.
-- Add sorting and level selection that work with the existing category filters and search.
-- Add local storage for the visitor's name and project preferences.
-- Extend contact-form validation and add a message counter.
-- Add a timer that counts visible-tab time.
-- Suggest image optimization and implement code suggestions for API caching and deferred script loading.
-- Interpret my Lighthouse results.
-- Review my JavaScript and CSS and provide complete replacement versions.
+- Read the Assignment 4 requirements and review my Assignment 3 portfolio.
+- Plan the assignment in separate steps.
+- Package an Assignment 4 starter folder without the old `.git` directory.
+- Explain repository setup and GitHub Pages deployment.
+- Suggest innovation ideas related to my interests in data and AI.
+- Generate and explain an interactive text-processing pipeline.
+- Suggest responsive design improvements while retaining the existing design.
+- Review API failures, storage errors, empty data, and invalid input handling.
+- Interpret the Lighthouse report I supplied.
+- Review my uploaded HTML, CSS, and JavaScript for formatting, duplication, and unused code.
+- Provide complete replacement code after the review.
+- Suggest browser and device testing checklists and compatibility changes.
 - Draft the README, technical documentation, and this AI usage report.
 
+The pipeline uses predefined keyword rules. It does not run an AI model or call an AI service.
 
+### Other AI Tools Used
+
+| Tool and model | Purpose |
+|---|---|
+| ____________________ | ____________________ |
 
 ## Usage Log
 
-All entries below belong to the same ChatGPT conversation. C01 records the conversation, while A01–A03 identify the main outputs produced within it.
+C01 identifies this conversation. A01–A07 identify groups of AI-generated outputs within the same conversation; they are not additional conversations.
 
-## Usage Log
-
-All entries below belong to the same ChatGPT conversation. C01 records the conversation, while A01–A03 identify the AI-generated files that I edited.
+The final column is reserved for my own modifications and verification. Suggested tests are not recorded as completed tests.
 
 | ID | Tool (model) | Date | Purpose | Files affected | What you changed and how you verified it |
-|----|--------------|------|---------|----------------|------------------------------------------|
-| C01 | ChatGPT (GPT 6 Astra) | 2026-11-20 to 2026-11-21 | Read the requirements and original portfolio; plan, explain, generate, and review the Assignment 3 changes; discuss testing and documentation | `index.html`, `css/styles.css`, `js/script.js`, `README.md`, `docs/` | I read every change the AI gave me before using it. After each change I opened the site in VS Code's integrated browser and tried every new feature. I ran Lighthouse to check performance. I found and fixed one bug myself (see A01). |
-| A01 | ChatGPT (GPT 6 Astra) | 2026-11-20 to 2026-11-21 | AI-generated JavaScript: GitHub API cards with loading and error handling, sorting, levels, saved visitor name and preferences, contact-form validation, timer, and the cleaned review version | `js/script.js` | I read the code and tested each feature in the integrated browser: GitHub cards load, the category filter, search, sort, and level selector work together, the saved name and preferences are restored after a refresh, the contact-form rules and submit button work, and the timer runs. I found a bug in the scroll-reveal animation and fixed it by changing the `IntersectionObserver` threshold from 0.12 to 0. I tested the animation again after the change. The artifact keeps the original 0.12 value. |
-| A02 | ChatGPT (GPT 6 Astra) | 2026-11-21 | AI-generated draft of the technical documentation | `docs/technical-documentation.md` | I compared each statement with the running site and my code, completed the cut-off section 9.4, added the Testing and Known Limitations sections, and removed or changed anything that did not match what I built and tested. |
-| A03 | ChatGPT (GPT 6 Astra) | 2026-11-21 | AI-generated draft of this AI usage report | `docs/ai-usage-report.md` | I filled in the model name, my verification, my modifications, and my understanding, and removed or changed anything that did not match what I really did. |
+|---|---|---|---|---|---|
+| C01 | ChatGPT (____________________) | 2026-11-28 | Review the requirements and existing portfolio; plan the work; provide implementation guidance, code review, testing suggestions, and documentation drafts | `index.html`, `css/styles.css`, `js/script.js`, `README.md`, `docs/`, `presentation/.gitkeep` | |
+| A01 | ChatGPT (____________________) | 2026-11-28 | Package the Assignment 3 files into an Assignment 4 starter ZIP, excluding the old `.git` folder and adding the presentation folder | Starter ZIP and `presentation/.gitkeep`; existing source and documentation were copied without modification | |
+| A02 | ChatGPT (____________________) | 2026-11-28 | Generate the interactive pipeline's HTML, CSS, and JavaScript for cleaning samples, creating records, and displaying insights | `index.html`, `css/styles.css`, `js/script.js` | |
+| A03 | ChatGPT (____________________) | 2026-11-28 | Suggest tablet spacing, sidebar behavior, pipeline layout, touch targets, hover handling, and a footer | `index.html`, `css/styles.css` | |
+| A04 | ChatGPT (____________________) | 2026-11-28 | Suggest storage-failure notices, loading-state improvements, API response validation, profile-not-found handling, and empty-pipeline handling | `index.html`, `js/script.js` | |
+| A05 | ChatGPT (____________________) | 2026-11-28 | Interpret Lighthouse results; suggest animation changes; review uploaded code; provide complete HTML, CSS, and JavaScript replacements with consistent formatting and reduced duplication | `index.html`, `css/styles.css`, `js/script.js` | |
+| A06 | ChatGPT (____________________) | 2026-11-28 | Provide a browser/device test checklist and suggest compatibility changes for pipeline rendering, optional chaining, and missing API capabilities | `js/script.js` if the suggestions were applied; testing notes | |
+| A07 | ChatGPT (____________________) | 2026-11-28 | Draft the README, technical documentation, user guide, and AI usage report; provide a short suggested explanation of the pipeline for a presentation | `README.md`, `docs/technical-documentation.md`, `docs/ai-usage-report.md`; presentation wording if used | |
+
+### Additional AI Conversations or Artifacts
+
+| ID | Tool (model) | Date | Purpose | Files affected | What you changed and how you verified it |
+|---|---|---|---|---|---|
+| | | | | | |
 
 ## Benefits & Challenges
 
 ### Benefits
 
-- The step-by-step approach helped separate the assignment into manageable features.
-- Code locations and full-file replacements made it easier to identify where changes belonged.
-- Explanations connected HTML controls, CSS styles, JavaScript behavior, and saved state.
-- The JavaScript review identified that unrelated buttons shared the project-filter selector.
-- The image inspection showed that the original files were already small and that WebP did not reduce both images at the tested quality.
-- The Lighthouse discussion helped prioritize heading structure and console errors.
+The assistance provided:
+
+- A step-by-step plan that separated implementation, deployment, testing, documentation, and presentation work.
+- Innovation ideas connected to my interests in data engineering and AI.
+- Explanations linking HTML elements, CSS classes, JavaScript processing, and browser storage.
+- Small code changes before complete replacement files were requested.
+- Identification of repeated CSS rules, uneven indentation, unused stage attributes, and a duplicate project refresh.
+- Interpretation of the supplied Lighthouse results, including extension activity and the distinction between measured results and suggested improvements.
+- Documentation drafts covering the implementation and its limitations.
+
+**My own assessment of the benefits:**
+
+____________________________________________________________________
+
+____________________________________________________________________
 
 ### Challenges
 
-- Changes were provided across several messages, so they needed to be integrated carefully.
-- Shared CSS classes caused an unintended interaction between project filters and other buttons.
-- The AI could not see my local changes unless I supplied the updated files.
-- The scroll-reveal animation had a threshold problem that I had to find by testing and fix myself.
-- Generated documentation needed review to avoid claiming changes or tests that had not actually been completed.
+The development discussion highlighted these limitations:
+
+- Changes supplied across multiple messages needed careful integration.
+- Early reviews used the original files and suggested changes; the updated files had to be uploaded for a review of the combined code.
+- Syntax checks did not establish that every feature worked in a browser.
+- Some browser-compatibility suggestions were optional and needed to be distinguished from changes actually applied.
+- The Lighthouse report included a console-error warning without the underlying error details.
+- Documentation needed review to avoid claiming tests, changes, or presentation work that had not been completed.
+
+**Challenges I personally encountered and how I handled them:**
+
+____________________________________________________________________
+
+____________________________________________________________________
 
 ## Learning Outcomes
 
-- How `fetch()` and `async/await` retrieve and display API data.
-- Why API loading needs separate loading, success, empty, and error states.
-- How category, search, and level conditions can be combined before displaying projects.
-- How sorting uses project names and dates, including fallback behavior for missing dates.
-- How `data-*` attributes connect HTML cards to JavaScript logic.
-- How local storage persists information and why storage operations need `try/catch`.
-- How a timestamp gives cached API data an expiration time.
-- How form validation controls field errors and the submit button.
-- Why `textContent` is appropriate for displaying names and API text.
-- How visibility events pause a timer while a tab is hidden.
-- Why selector scope matters when different controls share styling classes.
-- How the `IntersectionObserver` threshold decides when an element is revealed.
-- Why Lighthouse results do not replace testing in different browsers and on real devices.
+The conversation covered:
+
+- Using an isolated function to keep pipeline variables separate from other page logic.
+- Cleaning text, removing duplicates with a `Set`, and creating structured JavaScript objects.
+- Grouping and counting records with a `Map`.
+- Building tables and charts with native DOM methods and CSS.
+- Explaining the limitations of keyword-based topic and sentiment rules.
+- Handling API loading, timeouts, failed requests, and rate-limit cooldowns.
+- Handling unavailable browser storage without disabling the page.
+- Understanding CSS overrides and consolidating duplicate rules.
+- Distinguishing browser-width simulation from testing a different browser engine.
+- Interpreting Lighthouse results without treating one score as proof of universal performance.
+- Distinguishing AI-assisted development from an application that actually uses an AI model.
+
+**What I personally learned and can explain:**
+
+____________________________________________________________________
+
+____________________________________________________________________
+
+____________________________________________________________________
 
 ## Responsible Use & Modifications
 
-This assignment builds on my Assignment 2 portfolio. The inherited code is separate from the new assistance recorded in this report.
+### Inherited Work
 
-The starter ZIP copied the existing files without changing the code. Later responses provided AI-generated snippets and complete replacement files. The generated code and documentation are AI-assisted material, and this report does not describe them as entirely self-written.
+Assignment 4 builds on my Assignment 3 portfolio.
 
-### My review and modifications
+The starter ZIP copied the existing website files without changing their contents. The new assistance in this conversation concerned Assignment 4 planning, additions, reviews, testing guidance, and documentation.
 
-I read every piece of AI-generated code before using it. I did not copy the generated documentation directly: I compared it with my real project and corrected anything that did not match. I found and fixed one bug myself, in the scroll-reveal animation, by changing the `IntersectionObserver` threshold from 0.12 to 0.
+Inherited features are not presented as newly developed Assignment 4 features.
 
-### My verification
+### Review of AI Suggestions
 
-I tested every new feature by opening the site in VS Code's integrated browser and using it. I checked the GitHub repository cards, category filters, search, sorting, level selector, saved visitor name, saved preferences after a refresh, contact-form validation and submit button, message counter, visit timer, and theme switch.
+The AI-generated code and documentation are identified as assisted work. I am responsible for checking the submitted implementation and ensuring that the documentation matches it.
 
-I also ran Lighthouse (mobile) for performance. The scores were Performance 98, Accessibility 98, Best Practices 96, and SEO 100. These scores come from one run. I did not test the site in other browsers or on physical devices.
+**Suggestions I accepted:**
 
-### My understanding
+____________________________________________________________________
 
-I reviewed all of the code and documentation in this report, and I can explain how each feature works.
+____________________________________________________________________
+
+**Suggestions I changed or rejected, and why:**
+
+____________________________________________________________________
+
+____________________________________________________________________
+
+### My Modifications
+
+**Specific changes I made to the generated code or documentation:**
+
+____________________________________________________________________
+
+____________________________________________________________________
+
+____________________________________________________________________
+
+### My Verification
+
+During the conversation, ChatGPT reported a JavaScript syntax check and checks of literal HTML element references. These checks do not replace my own browser testing.
+
+The Lighthouse report I supplied recorded:
+
+| Category | Score |
+|---|---:|
+| Performance | 99 |
+| Accessibility | 100 |
+| Best Practices | 96 |
+| SEO | 100 |
+
+The report included browser-extension activity and a console-error warning. These results came from one run before the final code cleanup.
+
+**Browsers and devices I actually tested:**
+
+____________________________________________________________________
+
+____________________________________________________________________
+
+**Features and failure cases I actually tested, including results:**
+
+____________________________________________________________________
+
+____________________________________________________________________
+
+____________________________________________________________________
+
+**Any later Lighthouse results and the version tested:**
+
+____________________________________________________________________
+
+____________________________________________________________________
+
+### Understanding and Accurate Representation
+
+The pipeline is described as a browser-based demonstration using fictional data and keyword rules. It is not described as a trained AI model, a real student-feedback dataset, or a production ETL service.
+
+The contact form is described as a validation demonstration and does not claim to send messages.
+
+**How I checked my understanding of the submitted code:**
+
+____________________________________________________________________
+
+____________________________________________________________________
+
+### Presentation AI Use
+
+This conversation included a short suggested explanation of the pipeline that could be used in a presentation. It did not produce a slide deck or video at the time of this draft.
+
+**Whether I used or adapted that wording:**
+
+____________________________________________________________________
+
+**Other AI use for slides, script, voice-over, images, or video editing:**
+
+____________________________________________________________________
+
+____________________________________________________________________
 
 ## AI Evidence
 
-The evidence ZIP is submitted separately on Blackboard and is not committed to the repository. It is named `202340310-AbdallahAlmogbel-assignment3-ai-evidence.zip` and contains:
+The required evidence ZIP must be submitted separately on Blackboard and must not be committed to the repository.
 
+Required filename:
+
+```text
+202340310-AbdallahAlmogbel-assignment4-ai-evidence.zip
 ```
+
+The following naming scheme matches the usage-log IDs:
+
+```text
 conversations/
   C01-chatgpt-conversation.pdf
 
 artifacts/
-  A01-feature-code-original.txt
-  A02-optimization-and-review-original.txt
-  A03-documentation-original.md
+  A01-assignment4-starter-original.zip
+  A02-pipeline-original.md
+  A03-design-polish-original.md
+  A04-error-handling-original.md
+  A05-performance-and-code-review-original.md
+  A06-compatibility-original.md
+  A07-documentation-and-presentation-wording-original.md
 ```
 
-Each artifact contains the original AI outputs, in order, before my edits. The original Assignment 2 ZIP and the code files I uploaded for review are included as labeled inputs, not as AI-generated artifacts.
+The conversation evidence must contain the complete, unedited conversation. The artifact evidence must preserve the original AI outputs before my edits.
+
+Where an artifact group includes several responses, they should be preserved in their original order with clear labels. Files I supplied for review should be distinguished from AI-generated outputs.
+
+**Actual evidence filenames and any additional evidence included:**
+
+____________________________________________________________________
+
+____________________________________________________________________
 
 ## Declaration
 
@@ -113,4 +254,4 @@ Each artifact contains the original AI outputs, in order, before my edits. The o
 
 - **Name:** Abdallah Almogbel
 - **ID:** 202340310
-- **Date:** 2026-11-21
+- **Date:** ____________________
