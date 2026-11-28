@@ -1,383 +1,492 @@
-# Technical Documentation — Assignment 3
+# Technical Documentation — Assignment 4
 
 ## 1. Project Overview
 
-This project is a personal portfolio website built with HTML, CSS, and JavaScript. It extends Assignment 2 with GitHub API integration, combined project controls, additional form validation, saved visitor information, and performance improvements.
+This project is a personal portfolio website built with HTML, CSS, and JavaScript. It extends Assignment 3 with an interactive data-processing demonstration, responsive design refinements, additional error handling, and deployment through GitHub Pages.
 
-The website keeps the About, Projects, and Contact sections. The Projects section displays the original manual project cards alongside public repositories loaded from GitHub.
+The website contains four main sections:
 
-The website does not require a framework, database, or build process. The contact form remains a demonstration: it validates input but does not send email or store submissions.
+- **About:** introduces my background and interests.
+- **Projects:** displays manual project cards and public GitHub repositories.
+- **Data Pipeline:** demonstrates how unstructured text becomes structured records and summary insights.
+- **Contact:** provides a demonstration form with client-side validation.
+
+The website does not require a framework, database, backend server, or build process.
+
+The contact form does not send messages. The pipeline uses fictional sample data and predefined rules rather than an AI model.
 
 ## 2. Project Structure
 
 | File or Folder | Purpose |
 |---|---|
-| `index.html` | Contains page content, navigation, manual project cards, project controls, visitor-name form, contact form, and timer. |
-| `css/styles.css` | Controls themes, responsive layouts, cards, form feedback, controls, and animations. |
-| `js/script.js` | Handles API requests, caching, project controls, validation, saved preferences, visitor greeting, and timer. |
-| `assets/images/` | Contains the images used by the manual project cards. |
-| `README.md` | Describes the website, its features, local setup, and AI use. |
-| `docs/technical-documentation.md` | Explains implementation, testing, and limitations. |
-| `docs/ai-usage-report.md` | Records AI use and the required declaration. |
+| `index.html` | Defines the page structure, project controls, manual cards, pipeline samples, forms, and footer. |
+| `css/styles.css` | Defines themes, responsive layouts, controls, cards, pipeline tables and charts, and animations. |
+| `js/script.js` | Handles project controls, API requests, caching, validation, saved preferences, the timer, and pipeline processing. |
+| `assets/images/` | Contains the ANPR and ETL project images. |
+| `README.md` | Describes the website, live link, local setup, features, and AI use. |
+| `docs/technical-documentation.md` | Explains implementation, deployment, testing, limitations, and visitor instructions. |
+| `docs/ai-usage-report.md` | Records AI assistance and the required declaration. |
+| `presentation/` | Reserved for presentation materials. |
 | `.gitignore` | Excludes files that should not be committed, including AI evidence folders and ZIP files. |
 
 ## 3. Layout and Design
 
-### 3.1 Page Structure
+### 3.1 Responsive Layout
 
-The website contains three main sections:
+The website uses CSS Grid and Flexbox.
 
-- **About:** introduces the portfolio owner and areas of interest.
-- **Projects:** displays manual projects and GitHub repositories.
-- **Contact:** provides a form with client-side validation.
+| Screen condition | Layout behavior |
+|---|---|
+| Below 600px | Project controls are stacked. |
+| 600px and above | Category filters span the toolbar width; the remaining controls use two columns. |
+| 768px and above | Project cards use two columns. |
+| 1024px and above | The introduction becomes a sidebar beside the main content. |
+| Desktop width with height at or below 800px | The sidebar scrolls normally instead of staying sticky. |
+| Below 400px | Pipeline stages and metrics use one column; pipeline buttons fill the available width. |
+| 400px to below 1400px | Pipeline stage indicators use two columns. |
+| 1400px and above | Pipeline stage indicators use four columns. |
 
-The header also contains the theme switcher, visitor greeting, navigation, and visible-tab timer.
+Long project names and sample text can wrap. The structured-records table has its own horizontally scrollable container.
 
-### 3.2 Responsive Layout
+Buttons, project dropdowns, and navigation links have a minimum height of 44px.
 
-CSS Grid and Flexbox control the layout.
+### 3.2 Themes
 
-- Below 600 pixels, the project controls are stacked.
-- At 600 pixels and above, category buttons and search each occupy a full row. Sort and level selectors share the next row.
-- At 768 pixels and above, project cards use two columns.
-- At 1024 pixels and above, the header becomes a sidebar beside the main content.
-- On desktop-width screens no more than 700 pixels tall, the sidebar stops being sticky so it can scroll normally.
+CSS custom properties define background, surface, text, accent, border, and shadow colors.
 
-Controls and layout children use minimum-width rules to reduce horizontal overflow. Long project names and visitor names can wrap.
+The dark theme is the default. The light theme is activated through `data-theme="light"` on the body.
 
-Buttons, dropdowns, and navigation links have a minimum height of 44 pixels.
+The selected theme is stored in local storage when available. The pipeline uses the same theme variables as the rest of the website.
 
-### 3.3 Themes and Animations
+### 3.3 Navigation and Footer
 
-The dark and light themes use CSS custom properties.
+Navigation links scroll to the About, Projects, Data Pipeline, and Contact sections.
 
-The website retains card hover effects and scroll-reveal animations from Assignment 2. Reveal animations use `translate`, while hover effects use `transform`, so they do not overwrite each other.
+The footer contains the portfolio owner's name and a Back to top link. It is inside the main content area so it does not become an extra column in the desktop layout.
 
-The JavaScript skips reveal animations when reduced motion is requested or `IntersectionObserver` is unavailable. Revealed elements are no longer observed.
+### 3.4 Accessibility and Motion
+
+The implementation includes:
+
+- Labels for form fields and dropdowns.
+- Visible keyboard focus.
+- Status messages for loading, filtering, validation, and pipeline progress.
+- `aria-pressed` on theme and category controls.
+- `aria-current="step"` on the active pipeline stage.
+- Alternative text for project images.
+- Table headers and a caption for structured records.
+- Reduced-motion handling.
+
+The About section appears without a reveal animation. Later sections and manual project cards use reveal effects.
+
+Reveal movement uses `translate`, while hover movement uses `transform`, preventing the two effects from replacing one another.
 
 ## 4. GitHub API Integration
 
-### 4.1 Purpose
+### 4.1 Purpose and Endpoint
 
-The Projects section retrieves public repositories for the GitHub account `s202340310` and displays them as cards matching the existing portfolio design.
+The website loads public repositories for `s202340310`.
 
-The manual ANPR and X.com ETL Pipeline cards remain in the same grid.
-
-### 4.2 Request and Pagination
-
-The API request uses this endpoint:
+The first request uses:
 
 ```text
 https://api.github.com/users/s202340310/repos?sort=updated&direction=desc&per_page=100&page=1
 ```
 
-`loadGitHubRepositories()` uses `fetch()` with the `application/vnd.github+json` Accept header.
+The request uses `fetch()` and the `application/vnd.github+json` Accept header. No API token is included in the frontend.
 
-Each request asks for up to 100 repositories. The function checks the response's `Link` header for another page and continues when necessary.
+The loader checks the response's `Link` header and requests additional pages when necessary.
 
-The API initially returns repositories ordered by update time. After rendering, the portfolio applies the visitor's selected sort order.
+### 4.2 Repository Cards
 
-No API token is included in the frontend.
+Each repository card displays:
 
-### 4.3 Repository Cards
-
-`createRepositoryCard(repo)` creates an article containing:
-
-- A decorative code banner.
-- A GitHub Repository label.
-- The repository name linked to GitHub.
-- Its description, or a fallback when no description is provided.
-- Its main language, or a fallback when unavailable.
+- A repository name linked to GitHub.
+- A description, with fallback text when unavailable.
+- Its main language, with fallback text when unavailable.
 - Its star count.
 
-API text is inserted using `textContent` rather than interpreted as HTML. Repository links open in a new tab with `noopener noreferrer`.
+Repository creation dates are stored for sorting. Levels are assigned through the `repositoryLevels` map.
 
-Each card receives these data attributes:
+API text is inserted using `textContent`, so it is not interpreted as HTML.
 
-| Attribute | Purpose |
-|---|---|
-| `data-category` | Identifies the card as a GitHub repository. |
-| `data-name` | Supplies the name used for alphabetical sorting. |
-| `data-date` | Stores GitHub's `created_at` value for date sorting. |
-| `data-level` | Stores the manually assigned level, or `unclassified`. |
+### 4.3 Loading and Failure Handling
 
-### 4.4 Loading and Error Handling
+The loader provides:
 
-The implementation provides:
+- A loading message.
+- A successful repository count.
+- An empty-account message.
+- Network-failure and timeout messages.
+- A specific message for a missing GitHub profile.
+- Validation of the response structure.
+- A Retry button.
+- A retry cooldown when GitHub rate-limits requests.
 
-- A loading message while repositories are requested.
-- A message when the account has no public repositories.
-- Friendly messages for network failures, unsuccessful responses, and timeouts.
-- A Retry button after failure.
-- A cooldown when GitHub rate-limits requests.
+An `AbortController` limits the complete fetch operation, including pagination, to 15 seconds.
 
-An `AbortController` limits the complete loading operation, including pagination, to 15 seconds.
+A loading flag prevents overlapping requests. The `finally` block clears the timeout, resets the loading state, and reapplies project controls.
 
-For rate limits, the code checks the response status, relevant headers, and error message. It uses `retry-after` or `x-ratelimit-reset` when available. Otherwise, it waits 60 seconds.
+The no-match message is hidden while GitHub repositories are loading.
 
-The retry button displays the remaining cooldown and stays disabled until the wait ends.
+### 4.4 Caching
 
-A loading flag prevents overlapping requests. The `finally` block clears the timeout and resets the loading state, including when cached data is used.
+Successful results are cached in local storage for 15 minutes.
+
+The cache stores only the fields needed for display and sorting. Its timestamp and structure are checked before use.
+
+Expired or invalid cached data causes a normal fetch. Failed requests are not cached.
+
+Cache expiry does not trigger an automatic background update; fresh data is requested on a later loading attempt.
 
 ## 5. Project Filtering, Sorting, and Levels
 
-### 5.1 Combined Project Logic
+`updateProjects()` combines three visibility conditions:
 
-`updateProjects()` handles category filtering, search, level selection, and sorting.
-
-It queries the current cards each time so newly loaded GitHub cards are included.
-
-A card is visible only when all three conditions are true:
-
-1. It matches the selected category, or All Projects is selected.
+1. The card matches the selected category.
 2. Its displayed text contains the search term.
-3. It matches the selected level, or All levels is selected.
+3. It matches the selected level.
 
-Search input is trimmed and converted to lowercase. Card text is also converted to lowercase for comparison.
+Search text is trimmed and converted to lowercase.
 
-When no cards match, an empty-results message appears.
+The categories are All Projects, Computer Vision, Data Engineering, and GitHub Repositories.
 
-### 5.2 Category Buttons
-
-The categories are:
-
-- All Projects
-- Computer Vision
-- Data Engineering
-- GitHub Repositories
-
-Only elements matching `.filter-group [data-filter]` receive category-filter listeners.
-
-This prevents other buttons using the `.filter-button` styling class, such as Retry and Change name, from accidentally changing the project filter.
-
-The selected category button receives `aria-pressed="true"`.
-
-### 5.3 Sorting
-
-The sort dropdown supports:
+Sorting supports:
 
 | Option | Behavior |
 |---|---|
-| Newest first | Orders projects by date, newest first. |
-| Oldest first | Orders projects by date, oldest first. |
-| Name A–Z | Orders projects alphabetically by name. |
+| Newest first | Orders by date, newest first. |
+| Oldest first | Orders by date, oldest first. |
+| Name A–Z | Orders alphabetically, with numeric comparison for numbers in names. |
 
-Manual cards store their dates in HTML using `data-date`. GitHub cards use repository creation dates.
+Manual cards use their assigned `data-date` values. GitHub cards use repository creation dates.
 
-Cards with missing or invalid dates go last in either date order. Equal dates are resolved alphabetically.
+Missing or invalid dates go last in either date order. Equal dates are resolved alphabetically.
 
-Name comparisons ignore letter case and use numeric comparison for numbers inside names.
+Existing cards are moved using a `DocumentFragment` rather than rebuilt.
 
-The function moves existing cards into their sorted order using a `DocumentFragment`. It does not rebuild their contents.
+Manual project levels are stored in HTML. GitHub levels are assigned manually in JavaScript. Repositories without an assigned level appear only under All levels.
 
-### 5.4 Level Selection
+Category and sort selections are saved. Search text and the selected level are not.
 
-The level selector provides All levels, Beginner, and Advanced.
+## 6. Innovation: Interactive Data Pipeline
 
-Manual project levels are stored in HTML using `data-level`.
+### 6.1 Purpose
 
-GitHub levels are assigned in the `repositoryLevels` map:
+The From Text to Insights feature reflects my interest in data engineering and connects to my X.com ETL project.
 
-| Repository | Assigned level |
-|---|---|
-| `202340310-ABDALLAH_ALMOGBEL-assignment1` | Beginner |
-| `202340310-ABDALLAH-ALMOGBEL-assignment2` | Advanced |
+It demonstrates a small processing workflow entirely in the browser:
 
-Repositories without an assignment are marked `unclassified` and appear only under All levels.
-
-The level message includes the selected level and the number of cards matching all active controls.
-
-## 6. Contact Form Validation
-
-### 6.1 Validation Rules
-
-| Field | Rule |
-|---|---|
-| Name | Must contain at least two letters. Letters from different languages, including Arabic, are supported. |
-| Email | Must pass the browser's email validity check and contain a dot separating non-empty domain parts after `@`. |
-| Message | Must contain at least 10 Unicode code points after trimming leading and trailing whitespace. |
-
-Empty fields receive their own required-field messages.
-
-The name check counts letters rather than total characters. For example, `A1` does not satisfy the two-letter requirement.
-
-The email check evaluates format only. It does not verify that the address exists.
-
-### 6.2 Error Messages and Submit State
-
-The implementation retains the existing field-error paragraphs and styling.
-
-Invalid fields receive `aria-invalid="true"`. Error messages update when the visitor types, commits a change, or leaves a field.
-
-`updateContactState()` updates the character counter and disables the submit button unless every field is valid. This validity check does not display errors on untouched fields.
-
-Submission validates every field again. If validation fails, the first invalid field receives focus.
-
-After valid submission:
-
-1. The form resets.
-2. Field errors are cleared.
-3. The counter returns to zero.
-4. The submit button becomes disabled.
-5. A confirmation explains that the demo does not send email.
-
-### 6.3 Character Counter
-
-The counter uses the same trimmed message length as validation.
-
-`Array.from()` counts Unicode code points. Some combined emoji and characters with combining marks can contain more than one code point.
-
-## 7. State Management
-
-### 7.1 Local Storage
-
-| Storage key | Stored information |
-|---|---|
-| `portfolio-theme` | Light or dark theme. |
-| `portfolio-visitor-name` | Visitor's saved name. |
-| `portfolio-project-preferences` | Selected category filter and sort order. |
-| `portfolio-github-cache-v1-s202340310` | Cached repository fields and the time they were saved. |
-
-All local-storage reads and writes use `try/catch`.
-
-When storage is unavailable, the controls still work during the current page view, but persistence and caching may not work.
-
-### 7.2 Visitor Name
-
-On the first visit, a form asks for a name.
-
-After saving, the form is hidden and a welcome message appears with a Change name button. Returning visitors see their saved name.
-
-Change name reopens the form with the current name selected for editing.
-
-The visitor-name feature is separate from contact-form validation. It requires a non-empty name and does not apply the contact form's two-letter rule.
-
-The name is displayed using `textContent`.
-
-### 7.3 Project Preferences
-
-The category filter and sort order are restored before the first project update.
-
-Saved values are accepted only when they match controls currently present in the HTML. Invalid saved JSON or unsupported values fall back to defaults.
-
-Preferences are saved only when the category or sort changes. Searching and changing the level do not cause storage writes.
-
-Search text and level selection are not persisted.
-
-## 8. Visible-Tab Timer
-
-The header timer displays elapsed visible time in minutes and seconds.
-
-`performance.now()` measures elapsed time. A one-second interval updates the display, but the elapsed time is not calculated by counting interval callbacks.
-
-When the document becomes hidden:
-
-1. The current visible period is added to the accumulated time.
-2. The interval is cleared.
-3. The timer pauses.
-
-When the document becomes visible, timing resumes.
-
-The implementation also handles `pagehide` and `pageshow` for navigation and browser-history restoration.
-
-Refreshing starts a new timer. The timer measures tab visibility, not active typing, clicking, or attention.
-
-## 9. Performance Improvements
-
-### 9.1 GitHub Result Cache
-
-Successful repository results are cached for 15 minutes.
-
-Only fields used by the cards and sorting are stored. Cached data is checked for the expected structure before use.
-
-A valid cache avoids a new API request after refresh. An expired or invalid cache causes a normal fetch. Successful empty results are also cached; failed requests are not.
-
-Cache expiry does not trigger a background refresh. Fresh data is requested on the next loading attempt after expiry.
-
-### 9.2 Script Loading
-
-The script is loaded once with `defer`:
-
-```html
-<script src="js/script.js" defer></script>
+```text
+Raw text → Cleaned text → Structured records → Insights
 ```
 
-This allows downloading during HTML parsing while delaying execution until the document has been parsed.
+The feature does not connect to X.com, run a trained model, or process real student feedback. The structured records remain in browser memory rather than being loaded into a database.
 
-### 9.3 Images
+### 6.2 Raw Samples
 
-The original project images already used lazy loading and a fixed displayed height.
+The initial HTML contains six fictional student posts.
 
-Inspection of the Assignment 2 images found:
+They include:
 
-| Image | Original dimensions | Original size |
-|---|---|---|
-| `anpr.png` | 547 × 365 | 12,492 bytes |
-| `etl.png` | 597 × 335 | 31,912 bytes |
+- Inconsistent capitalization.
+- Extra whitespace.
+- Links.
+- Hashtags.
+- One repeated post.
 
-Both original files contained JPEG image data despite their `.png` extensions.
+JavaScript reads the sample text from the HTML before replacing the output area. This avoids maintaining a separate copy of the samples in JavaScript.
 
-The ANPR image was converted to WebP, and the ETL image is stored as JPEG with the correct extension. Their final sizes are 7,414 bytes and 25,462 bytes respectively, compared with 12,492 bytes and 31,912 bytes in Assignment 2.
+### 6.3 Cleaning
 
-Both image elements include explicit dimensions, lazy loading, and asynchronous decoding.
+`cleanPost()`:
 
-### 9.4 Other Improvements
+1. Removes HTTP and HTTPS links.
+2. Removes hashtag symbols before word characters while preserving the hashtag text.
+3. Converts text to lowercase.
+4. Collapses repeated whitespace.
+5. Trims leading and trailing whitespace.
 
-- Category and sort preferences are written only when those selections change.
-- Existing cards are moved rather than rebuilt during filtering and sorting.
-- The visit timer stops its interval while the tab is hidden.
-- The reveal observer stops watching elements after they become visible.
-- The reveal observer uses a threshold of 0, so an element is revealed as soon as any part of it enters the viewport.
+`cleanPosts()` removes empty results and uses a `Set` to deduplicate the cleaned strings.
 
-## 10. Testing
+With the supplied samples, six original posts become five unique cleaned posts.
 
-### 10.1 Manual Testing
+### 6.4 Structured Records
 
-I read each change before using it. I tested every new feature after each change by opening the site in VS Code's integrated browser and using it.
+Each cleaned post becomes an object containing:
 
-| Feature | What I checked |
+| Field | Meaning |
 |---|---|
-| GitHub API | Repository cards load and match the portfolio design. The loading message appears first. |
-| Category filter | Each category button shows only matching projects. |
-| Search | Typing updates the visible projects and works together with the filter. |
-| Sorting | Newest first, Oldest first, and Name A–Z reorder the cards. |
-| Level selector | All levels, Beginner, and Advanced change the visible cards and the message. |
-| Visitor name | The name is saved, the welcome message appears, Change name works, and the name remains after a refresh. |
-| Saved preferences | The selected category and sort order are restored after a refresh. |
-| Contact form | Empty, too-short, and invalid input show errors. The submit button stays disabled until all fields are valid. The counter updates. A valid submission shows the confirmation and resets the form. |
-| Timer | The timer counts minutes and seconds. |
-| Theme | The theme switch works and the choice is remembered. |
-| Reveal animation | After I changed the observer threshold from 0.12 to 0, sections and cards appear correctly. |
+| `id` | Sequential record number. |
+| `text` | Cleaned post text. |
+| `topics` | An array of matching topic labels. |
+| `sentiment` | Positive, Negative, or Neutral according to keyword scoring. |
 
-### 10.2 Bug Found and Fixed
+Topic rules are:
 
-The scroll-reveal animation used an `IntersectionObserver` threshold of 0.12. I found this while testing and changed the threshold to 0. I then tested the animation again.
+| Topic | Keywords |
+|---|---|
+| AI | `ai`, `artificial intelligence` |
+| Python | `python` |
+| Data | `data`, `etl` |
 
-### 10.3 Lighthouse
+A post can match more than one topic. Unmatched posts receive Other.
 
-I ran Lighthouse in Chrome DevTools in mobile mode.
+The sentiment rules add one point for each positive-keyword occurrence and subtract one point for each negative-keyword occurrence.
+
+| Group | Keywords |
+|---|---|
+| Positive | `amazing`, `loved`, `helpful`, `great` |
+| Negative | `confusing`, `boring`, `difficult`, `bad` |
+
+A positive score produces Positive, a negative score produces Negative, and zero produces Neutral.
+
+Neutral therefore means a zero keyword score, not a verified absence of opinion.
+
+### 6.5 Insights
+
+The final stage calculates:
+
+- Original post count.
+- Unique record count.
+- Duplicate count.
+- Number of topic groups.
+- Posts by topic.
+- Posts by sentiment label.
+
+The charts use HTML and CSS bars. No chart library is required.
+
+Bar widths represent each count as a share of unique records. Topic totals can exceed the record count if posts match multiple topics.
+
+For the supplied samples, the expected results are:
+
+| Result | Value |
+|---|---:|
+| Original posts | 6 |
+| Unique records | 5 |
+| Duplicates removed | 1 |
+| Topic groups | 3 |
+| AI posts | 1 |
+| Python posts | 2 |
+| Data posts | 2 |
+| Positive posts | 3 |
+| Neutral posts | 1 |
+| Negative posts | 1 |
+
+These are expected results from the implementation, separate from the testing record below.
+
+### 6.6 Controls and Error Handling
+
+Next advances through the stages. Start over clears processed data and restores the original samples.
+
+The active stage is identified visually and through `aria-current`. Completed stages receive a separate style.
+
+Next is disabled after the final stage, and keyboard focus moves to Start over. Resetting moves focus back to Next.
+
+If no sample text exists, the feature shows an explanatory message and keeps its controls disabled. If cleaning removes all usable content, it explains the problem and allows a reset.
+
+## 7. Contact Form
+
+The contact form performs client-side validation only.
+
+| Field | Validation |
+|---|---|
+| Name | Must contain at least two letters, including letters from languages such as Arabic. |
+| Email | Must pass the browser's email check and contain a dot separating non-empty domain parts. |
+| Message | Must contain at least 10 Unicode code points after trimming. |
+
+Errors appear beside their fields, and invalid fields receive `aria-invalid`.
+
+The character counter uses the same trimmed length as validation. Combined emoji can contain multiple Unicode code points.
+
+The submit button is disabled until the inputs are valid. Submission checks the fields again.
+
+A valid submission resets the form and displays a confirmation explicitly stating that the demo does not send email.
+
+## 8. State Management and Timer
+
+### 8.1 Local Storage
+
+| Key | Stored information |
+|---|---|
+| `portfolio-theme` | Theme preference. |
+| `portfolio-visitor-name` | Visitor's name. |
+| `portfolio-project-preferences` | Category and sort selections. |
+| `portfolio-github-cache-v1-s202340310` | Repository cache and timestamp. |
+
+Storage operations use `try/catch`.
+
+If storage access or writing fails, a notice explains that some preferences or cached data may not survive a refresh. Controls can still work during the current page view.
+
+Invalid saved JSON falls back to normal defaults or a new API request without being reported as blocked storage.
+
+The visitor-name form is separate from the contact form. It requires a non-empty trimmed name and has a 50-character HTML limit.
+
+### 8.2 Visible-Tab Timer
+
+The timer uses `performance.now()` to measure elapsed visible time.
+
+A one-second interval updates the display. Timing pauses when the document becomes hidden and resumes when it becomes visible.
+
+The implementation also handles `pagehide` and `pageshow` for navigation and page restoration.
+
+Refreshing resets the timer. It measures tab visibility, not actual visitor attention.
+
+## 9. Performance
+
+### 9.1 Implemented Measures
+
+- JavaScript loads with `defer`.
+- GitHub responses are cached for 15 minutes.
+- Only required repository fields are cached.
+- Existing project cards are reused during filtering and sorting.
+- GitHub loading applies project controls once in its completion block.
+- Images include dimensions, lazy loading, and asynchronous decoding.
+- The ANPR image uses WebP; the ETL image uses JPEG.
+- The timer pauses its interval while the tab is hidden.
+- Reveal observers stop watching elements after they become visible.
+- The About section is not hidden behind a reveal animation.
+- Color, border, and shadow changes are immediate rather than animated.
+- The pipeline uses native DOM methods and CSS charts.
+
+### 9.2 Image Sizes
+
+| Image | File size |
+|---|---:|
+| `anpr.webp` | 7,414 bytes |
+| `etl.jpg` | 25,462 bytes |
+
+### 9.3 Recorded Lighthouse Results
+
+The supplied Assignment 4 report recorded:
 
 | Category | Score |
-|---|---|
-| Performance | 98 |
-| Accessibility | 98 |
+|---|---:|
+| Performance | 99 |
+| Accessibility | 100 |
 | Best Practices | 96 |
 | SEO | 100 |
 
-These scores come from one run and may vary slightly between runs.
+| Metric | Result |
+|---|---:|
+| First Contentful Paint | 1.3 seconds |
+| Largest Contentful Paint | 1.4 seconds |
+| Total Blocking Time | 110 ms |
+| Cumulative Layout Shift | 0 |
+| Speed Index | 2.1 seconds |
 
-### 10.4 Not Tested
+These results came from one run before the final cleanup. The supplied report did not establish the device configuration used.
 
-The site was not tested in other browsers or on physical devices.
+The report also contained:
 
-## 11. Known Limitations
+- Browser-extension scripts contributing main-thread work.
+- A console-error warning without the actual error text.
+- A JavaScript minification opportunity of approximately 2 KiB.
+- A 10-minute HTTP cache lifetime for hosted static resources.
+- Non-composited animation warnings.
 
-- The contact form has no backend, so it does not send or save messages.
-- The email check verifies the format only, not whether the address exists.
-- GitHub's unauthenticated API allows a limited number of requests per hour. If the limit is reached, the site shows a message and a cooldown before retrying.
-- Repository levels are assigned manually for two repositories. Other repositories appear only under All levels.
-- The repository cache lasts 15 minutes and does not refresh in the background.
-- Saved data lives in the browser's local storage, so it is not shared between browsers or devices and does not work if storage is blocked.
-- Search text and the selected level are not remembered after a refresh.
-- The timer measures how long the tab is visible, not how long the visitor is active, and it restarts when the page is refreshed.
+The later transition cleanup addressed the animated property types. No replacement Lighthouse result has been recorded here.
+
+A 100 accessibility score does not replace manual accessibility testing.
+
+## 10. Deployment
+
+The website is published through GitHub Pages:
+
+[Live portfolio](https://s202340310.github.io/202340310-ABDALLAH-ALMOGBEL-assignment4/)
+
+GitHub Pages serves the static HTML, CSS, JavaScript, and image files. The browser makes the GitHub API request directly.
+
+There is no backend deployment or package build step.
+
+The project uses relative asset paths:
+
+```text
+css/styles.css
+js/script.js
+assets/images/anpr.webp
+assets/images/etl.jpg
+```
+
+These paths resolve within the repository's published URL.
+
+For the root-folder publishing setup, `index.html`, `css/`, `js/`, and `assets/` belong at the repository's top level.
+
+The branch-based setup instructions used for this project are:
+
+1. Open the repository's Settings → Pages.
+2. Select Deploy from a branch.
+3. Select `main` and `/(root)`.
+4. Save and check the deployment result.
+5. Open the published URL and verify the page and its resources.
+
+## 11. Testing and Review
+
+### 11.1 Recorded Checks
+
+| Check | Recorded evidence |
+|---|---|
+| Initial pipeline HTML | Checked after adding the section and navigation link. |
+| Lighthouse | The scores and metrics in Section 9 were supplied during development. |
+| Uploaded JavaScript syntax | Passed a Node.js syntax check during code review. |
+| HTML element references | Literal `getElementById()` references in the reviewed upload matched HTML IDs. |
+| Duplicate HTML IDs | None were found in the reviewed upload. |
+| JavaScript cleanup | The targeted JavaScript cleanup passed a syntax check. |
+
+Syntax and reference checks do not prove that every interaction works in a browser.
+
+### 11.2 Checks Not Yet Documented as Completed
+
+A checklist was prepared for:
+
+- Chrome, Edge, Firefox, and Safari.
+- Physical phones and tablets.
+- Portrait and landscape layouts.
+- Keyboard navigation and 200% zoom.
+- Combined project controls and saved preferences.
+- API failures, retry behavior, and blocked storage.
+- Contact-form validation.
+- All pipeline stages and expected results.
+- Timer behavior when switching tabs.
+
+Completed results for these checks have not been recorded in this document. They should not be described as passed until tested.
+
+The latest full replacement files have not been independently browser-tested as part of the recorded review.
+
+## 12. Short User Guide
+
+| Feature | How to use it |
+|---|---|
+| Navigation | Select About, Projects, Data Pipeline, or Contact to move to that section. |
+| Theme | Select the moon/sun button to switch themes. The choice is remembered when storage is available. |
+| Visitor greeting | Enter a name and select Save name. Select Change name to edit it. |
+| Project categories | Choose a category to narrow the displayed projects. |
+| Search | Type a word from a project's displayed text. Clear the field to remove the search condition. |
+| Sorting | Choose Newest first, Oldest first, or Name A–Z. |
+| Project level | Choose All levels, Beginner, or Advanced. Unclassified repositories appear only under All levels. |
+| GitHub cards | Select a repository title to open it on GitHub. If loading fails, read the message and use Retry when available. |
+| Data pipeline | Select Next to clean the samples, create records, and display insights. Select Start over to reset. |
+| Structured table | On narrow screens, scroll inside the table area to see additional columns. |
+| Contact form | Enter a valid name, email, and message. Submission checks the input but does not send a message. |
+| Visit timer | Read the header timer to see elapsed visible-tab time. |
+| Footer | Select Back to top to return to the introduction. |
+
+## 13. Known Limitations
+
+- The contact form does not send email or save submissions.
+- Email validation checks format, not whether an address exists.
+- The pipeline uses fixed fictional samples; visitors cannot enter or upload a dataset.
+- Pipeline cleaning and classification rules are designed for the supplied English samples.
+- Sentiment rules do not understand context, negation, or sarcasm.
+- The pipeline does not use machine learning, an AI API, or database storage.
+- GitHub loading depends on network availability and API limits.
 - Only public repositories are displayed.
+- Cached repository information may be up to 15 minutes old.
+- Repository levels are manually assigned.
+- Local storage does not synchronize preferences across devices or browsers.
+- Search text, selected level, and pipeline progress are not persisted.
+- The timer measures tab visibility rather than active interaction.
+- There is no service worker or guaranteed offline loading.
+- Older browsers may lack JavaScript, CSS, or image-format support used by the site.
+- Full cross-browser and physical-device compatibility has not been established by the recorded tests.
+- The Lighthouse console-error warning still requires the actual error details to identify its cause.
