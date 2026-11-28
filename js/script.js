@@ -877,3 +877,434 @@ window.addEventListener('pagehide', pauseVisitTimer);
 window.addEventListener('pageshow', startVisitTimer);
 
 startVisitTimer();
+
+
+// Interactive ETL demo: fictional posts processed locally using simple rules.
+(() => {
+  const pipeline = document.getElementById('pipeline');
+
+  if (!pipeline) {
+    return;
+  }
+
+  const stageIndicators = Array.from(
+    pipeline.querySelectorAll('.pipeline-stage')
+  );
+
+  const stageTitle = document.getElementById('pipeline-stage-title');
+  const stageExplanation = document.getElementById(
+    'pipeline-stage-explanation'
+  );
+  const stageContent = document.getElementById('pipeline-stage-content');
+  const nextButton = document.getElementById('pipeline-next');
+  const resetButton = document.getElementById('pipeline-reset');
+  const status = document.getElementById('pipeline-status');
+
+  // Capture the original text before replacing the output area.
+  const rawPosts = Array.from(
+    stageContent.querySelectorAll('.pipeline-post'),
+    (post) => post.textContent
+  );
+
+  const positiveWords = new Set([
+    'amazing',
+    'loved',
+    'helpful',
+    'great'
+  ]);
+
+  const negativeWords = new Set([
+    'confusing',
+    'boring',
+    'difficult',
+    'bad'
+  ]);
+
+  const topicRules = [
+    { topic: 'AI', keywords: ['ai', 'artificial intelligence'] },
+    { topic: 'Python', keywords: ['python'] },
+    { topic: 'Data', keywords: ['data', 'etl'] }
+  ];
+
+  let currentStage = 0;
+  let cleanedPosts = [];
+  let records = [];
+
+  function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) {
+      element.className = className;
+    }
+
+    if (text !== undefined) {
+      element.textContent = String(text);
+    }
+
+    return element;
+  }
+
+  function cleanPost(text) {
+    return text
+      .replace(/https?:\/\/\S+/gi, '')
+      .replace(/#(?=\w)/g, '')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function cleanPosts(posts) {
+    const normalizedPosts = posts
+      .map(cleanPost)
+      .filter((post) => post.length > 0);
+
+    // Compare after cleaning so whitespace differences do not hide duplicates.
+    return Array.from(new Set(normalizedPosts));
+  }
+
+  function detectTopics(text) {
+    const matchedTopics = topicRules
+      .filter((rule) => {
+        return rule.keywords.some((keyword) => {
+          const pattern = new RegExp(`\\b${keyword}\\b`, 'i');
+          return pattern.test(text);
+        });
+      })
+      .map((rule) => rule.topic);
+
+    return matchedTopics.length > 0 ? matchedTopics : ['Other'];
+  }
+
+  function detectSentiment(text) {
+    const words = text.match(/[a-z]+/g) || [];
+
+    let score = 0;
+
+    words.forEach((word) => {
+      if (positiveWords.has(word)) {
+        score += 1;
+      }
+
+      if (negativeWords.has(word)) {
+        score -= 1;
+      }
+    });
+
+    if (score > 0) {
+      return 'Positive';
+    }
+
+    if (score < 0) {
+      return 'Negative';
+    }
+
+    return 'Neutral';
+  }
+
+  function structurePosts(posts) {
+    return posts.map((text, index) => ({
+      id: index + 1,
+      text,
+      topics: detectTopics(text),
+      sentiment: detectSentiment(text)
+    }));
+  }
+
+  function renderPosts(posts) {
+    const list = createElement('ol', 'pipeline-posts');
+
+    posts.forEach((text) => {
+      const item = createElement('li');
+      const post = createElement('pre', 'pipeline-post', text);
+
+      item.append(post);
+      list.append(item);
+    });
+
+    stageContent.replaceChildren(list);
+  }
+
+  function renderRecords() {
+    const wrapper = createElement('div', 'pipeline-table-wrapper');
+    wrapper.tabIndex = 0;
+    wrapper.setAttribute('role', 'region');
+    wrapper.setAttribute(
+      'aria-label',
+      'Structured records table. Scroll horizontally if needed.'
+    );
+
+    const table = createElement('table', 'pipeline-table');
+    const caption = createElement(
+      'caption',
+      '',
+      'One record per unique cleaned post. Topics and sentiment use keyword rules.'
+    );
+
+    const tableHead = createElement('thead');
+    const headingRow = createElement('tr');
+
+    ['ID', 'Cleaned text', 'Topics', 'Sentiment'].forEach((label) => {
+      const heading = createElement('th', '', label);
+      heading.scope = 'col';
+      headingRow.append(heading);
+    });
+
+    tableHead.append(headingRow);
+
+    const tableBody = createElement('tbody');
+
+    records.forEach((record) => {
+      const row = createElement('tr');
+
+      const idCell = createElement('th', '', record.id);
+      idCell.scope = 'row';
+
+      row.append(
+        idCell,
+        createElement('td', 'pipeline-text-cell', record.text),
+        createElement('td', '', record.topics.join(', ')),
+        createElement('td', '', record.sentiment)
+      );
+
+      tableBody.append(row);
+    });
+
+    table.append(caption, tableHead, tableBody);
+    wrapper.append(table);
+
+    const note = createElement(
+      'p',
+      'pipeline-note',
+      'Topics match whole keywords. Sentiment adds +1 for each positive ' +
+      'keyword and −1 for each negative keyword. A score of zero is labeled ' +
+      'Neutral. These rules do not understand context, sarcasm, or negation.'
+    );
+
+    stageContent.replaceChildren(wrapper, note);
+  }
+
+  function addMetric(container, label, value) {
+    const metric = createElement('div', 'pipeline-metric');
+
+    metric.append(
+      createElement('dt', '', label),
+      createElement('dd', '', value)
+    );
+
+    container.append(metric);
+  }
+
+  function createChart(counts, total) {
+    const chart = createElement('ul', 'pipeline-chart');
+
+    counts.forEach((count, label) => {
+      const item = createElement('li');
+      const labelRow = createElement('div', 'pipeline-chart-label');
+
+      labelRow.append(
+        createElement('span', '', label),
+        createElement(
+          'span',
+          '',
+          `${count} ${count === 1 ? 'post' : 'posts'}`
+        )
+      );
+
+      const track = createElement('div', 'pipeline-bar-track');
+      const fill = createElement('div', 'pipeline-bar-fill');
+
+      // The visible text supplies the count; the bar is decorative.
+      track.setAttribute('aria-hidden', 'true');
+
+      const percentage = total > 0 ? (count / total) * 100 : 0;
+      fill.style.width = `${percentage}%`;
+
+      track.append(fill);
+      item.append(labelRow, track);
+      chart.append(item);
+    });
+
+    return chart;
+  }
+
+  function renderInsights() {
+    const topicCounts = new Map();
+
+    const sentimentCounts = new Map([
+      ['Positive', 0],
+      ['Neutral', 0],
+      ['Negative', 0]
+    ]);
+
+    records.forEach((record) => {
+      record.topics.forEach((topic) => {
+        topicCounts.set(topic, (topicCounts.get(topic) || 0) + 1);
+      });
+
+      sentimentCounts.set(
+        record.sentiment,
+        sentimentCounts.get(record.sentiment) + 1
+      );
+    });
+
+    const sortedTopics = new Map(
+      Array.from(topicCounts.entries()).sort((a, b) => {
+        return b[1] - a[1] || a[0].localeCompare(b[0]);
+      })
+    );
+
+    const nonEmptyCount = rawPosts
+      .map(cleanPost)
+      .filter((post) => post.length > 0)
+      .length;
+
+    const duplicatesRemoved = nonEmptyCount - cleanedPosts.length;
+
+    const metrics = createElement('dl', 'pipeline-metrics');
+
+    addMetric(metrics, 'Original posts', rawPosts.length);
+    addMetric(metrics, 'Unique records', records.length);
+    addMetric(metrics, 'Duplicates removed', duplicatesRemoved);
+    addMetric(metrics, 'Topic groups', topicCounts.size);
+
+    const topicHeading = createElement('h4', '', 'Posts by topic');
+    const sentimentHeading = createElement(
+      'h4',
+      '',
+      'Posts by rule-based sentiment'
+    );
+
+    const note = createElement(
+      'p',
+      'pipeline-note',
+      'Each bar shows a share of the unique records. A post can match ' +
+      'multiple topics. These insights describe fictional sample data, ' +
+      'not real student feedback. Neutral means the keyword score is zero; ' +
+      'it does not prove that the writer expressed no opinion.'
+    );
+
+    stageContent.replaceChildren(
+      metrics,
+      topicHeading,
+      createChart(sortedTopics, records.length),
+      sentimentHeading,
+      createChart(sentimentCounts, records.length),
+      note
+    );
+  }
+
+  function updateControls() {
+    stageIndicators.forEach((indicator, index) => {
+      indicator.classList.toggle('is-complete', index < currentStage);
+
+      if (index === currentStage) {
+        indicator.setAttribute('aria-current', 'step');
+      } else {
+        indicator.removeAttribute('aria-current');
+      }
+    });
+
+    const nextLabels = [
+      'Next: Clean text',
+      'Next: Structure records',
+      'Next: Show insights',
+      'Pipeline complete'
+    ];
+
+    nextButton.textContent = nextLabels[currentStage];
+    nextButton.disabled = currentStage === 3;
+    resetButton.disabled = currentStage === 0;
+  }
+
+  function renderStage() {
+    if (currentStage === 0) {
+      stageTitle.textContent = 'Stage 1: Raw text';
+
+      stageExplanation.textContent =
+        'These fictional posts contain extra spaces, links, and ' +
+        'inconsistent capitalization. One post is repeated.';
+
+      renderPosts(rawPosts);
+
+      status.textContent =
+        `Stage 1 of 4. ${rawPosts.length} sample posts are ready to process.`;
+    }
+
+    if (currentStage === 1) {
+      stageTitle.textContent = 'Stage 2: Cleaned text';
+
+      stageExplanation.textContent =
+        'Links and hashtag symbols are removed, text is converted to ' +
+        'lowercase, and extra whitespace is collapsed. Empty results and ' +
+        'duplicate cleaned posts are removed. Hashtag words are preserved.';
+
+      renderPosts(cleanedPosts);
+
+      status.textContent =
+        `Stage 2 of 4. ${rawPosts.length} original posts became ` +
+        `${cleanedPosts.length} unique cleaned posts.`;
+    }
+
+    if (currentStage === 2) {
+      stageTitle.textContent = 'Stage 3: Structured records';
+
+      stageExplanation.textContent =
+        'Each cleaned post becomes a record with an ID, text, topics, ' +
+        'and a sentiment label calculated using simple keyword rules.';
+
+      renderRecords();
+
+      status.textContent =
+        `Stage 3 of 4. ${records.length} structured records created.`;
+    }
+
+    if (currentStage === 3) {
+      stageTitle.textContent = 'Stage 4: Insights';
+
+      stageExplanation.textContent =
+        'The structured records are grouped and counted to reveal topic ' +
+        'frequency and the distribution of rule-based sentiment labels.';
+
+      renderInsights();
+
+      status.textContent =
+        `Stage 4 of 4. Pipeline complete. Insights summarize ` +
+        `${records.length} unique records.`;
+    }
+
+    updateControls();
+  }
+
+  nextButton.addEventListener('click', () => {
+    if (currentStage >= 3) {
+      return;
+    }
+
+    if (currentStage === 0) {
+      cleanedPosts = cleanPosts(rawPosts);
+    }
+
+    if (currentStage === 1) {
+      records = structurePosts(cleanedPosts);
+    }
+
+    currentStage += 1;
+    renderStage();
+
+    // Keep keyboard focus on an available control after completion.
+    if (currentStage === 3) {
+      resetButton.focus();
+    }
+  });
+
+  resetButton.addEventListener('click', () => {
+    currentStage = 0;
+    cleanedPosts = [];
+    records = [];
+
+    renderStage();
+    nextButton.focus();
+  });
+
+  renderStage();
+})();

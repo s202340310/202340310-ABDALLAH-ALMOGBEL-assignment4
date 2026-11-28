@@ -43,6 +43,7 @@
     <nav aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#pipeline">Data Pipeline</a>
       <a href="#contact">Contact</a>
     </nav>
     <p class="visit-timer">
@@ -148,7 +149,122 @@
   No projects match your search, category, and level.
   Try another keyword or select “All Projects” and “All levels.”
 </p>    </section>
+<section id="pipeline" class="reveal-section">
+  <h2>From Text to Insights</h2>
 
+  <p class="section-intro">
+    My interest in data engineering starts with a simple question:
+    how can messy text become useful information?
+    Explore this mini ETL pipeline, inspired by my X.com ETL project.
+  </p>
+
+  <div class="pipeline-demo">
+    <p id="pipeline-description" class="pipeline-description">
+      Process fictional student posts one stage at a time.
+      This demonstration runs in your browser using predefined rules.
+      It does not fetch real posts or use an AI model.
+    </p>
+
+    <ol class="pipeline-stages" aria-label="Data processing stages">
+      <li class="pipeline-stage" data-stage="0" aria-current="step">
+        <span class="pipeline-stage-number" aria-hidden="true">1</span>
+        <span>Raw text</span>
+      </li>
+
+      <li class="pipeline-stage" data-stage="1">
+        <span class="pipeline-stage-number" aria-hidden="true">2</span>
+        <span>Cleaned text</span>
+      </li>
+
+      <li class="pipeline-stage" data-stage="2">
+        <span class="pipeline-stage-number" aria-hidden="true">3</span>
+        <span>Structured records</span>
+      </li>
+
+      <li class="pipeline-stage" data-stage="3">
+        <span class="pipeline-stage-number" aria-hidden="true">4</span>
+        <span>Insights</span>
+      </li>
+    </ol>
+
+    <div
+      id="pipeline-output"
+      class="pipeline-output"
+      role="region"
+      aria-labelledby="pipeline-stage-title"
+      aria-describedby="pipeline-stage-explanation"
+    >
+      <h3 id="pipeline-stage-title">Stage 1: Raw text</h3>
+
+      <p id="pipeline-stage-explanation">
+        These fictional posts contain extra spaces, links, and inconsistent
+        capitalization. One post is repeated.
+      </p>
+
+      <div id="pipeline-stage-content">
+        <ol class="pipeline-posts">
+          <li>
+            <pre class="pipeline-post">  The AI workshop was AMAZING! #AI https://example.com/workshop  </pre>
+          </li>
+          <li>
+            <pre class="pipeline-post">Loved the Python lab today.   Very helpful! #Python</pre>
+          </li>
+          <li>
+            <pre class="pipeline-post">The DATA course was confusing. #Data</pre>
+          </li>
+          <li>
+            <pre class="pipeline-post">The AI workshop was AMAZING! #AI https://example.com/workshop</pre>
+          </li>
+          <li>
+            <pre class="pipeline-post">  Python lab starts at 10 tomorrow. #Python  </pre>
+          </li>
+          <li>
+            <pre class="pipeline-post">Great examples in the data workshop! #Data</pre>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="pipeline-actions">
+      <button
+        id="pipeline-next"
+        class="submit-button"
+        type="button"
+        aria-controls="pipeline-output"
+        disabled
+      >
+        Next: Clean text
+      </button>
+
+      <button
+        id="pipeline-reset"
+        class="filter-button"
+        type="button"
+        aria-controls="pipeline-output"
+        disabled
+      >
+        Start over
+      </button>
+    </div>
+
+    <p
+      id="pipeline-status"
+      class="pipeline-status"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      Stage 1 of 4. Six sample posts are ready to process.
+    </p>
+
+    <noscript>
+      <p>
+        Enable JavaScript to step through the interactive pipeline.
+        The sample posts remain available above.
+      </p>
+    </noscript>
+  </div>
+</section>
     <section id="contact" class="reveal-section">
       <h2>Contact</h2>
       <p class="section-intro">Use this demo form to check your contact details. It does not send email.</p>

@@ -630,3 +630,268 @@ select {
 .visitor-panel p {
   overflow-wrap: anywhere;
 }
+
+
+/* Interactive ETL demonstration */
+.pipeline-demo {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border-color);
+  border-radius: 0.8rem;
+  background: var(--surface-color);
+  box-shadow: 0 0.4rem 1.3rem var(--shadow-color);
+}
+
+.pipeline-description {
+  margin-bottom: 1.25rem;
+  color: var(--muted-color);
+}
+
+/* Stage indicators */
+.pipeline-stages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline-stage {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  color: var(--muted-color);
+  overflow-wrap: anywhere;
+}
+
+.pipeline-stage-number {
+  display: grid;
+  flex: 0 0 1.75rem;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.pipeline-stage[aria-current="step"] {
+  border-color: var(--accent-color);
+  background: var(--accent-color);
+  color: var(--on-accent-color);
+  font-weight: 700;
+}
+
+.pipeline-stage.is-complete {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+/* Output area */
+.pipeline-output {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.6rem;
+  background: var(--bg-color);
+}
+
+.pipeline-output h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+}
+
+#pipeline-stage-explanation {
+  margin-bottom: 1rem;
+  color: var(--muted-color);
+}
+
+.pipeline-posts {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.pipeline-posts li {
+  min-width: 0;
+  padding-left: 0.25rem;
+}
+
+.pipeline-posts li::marker {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.pipeline-post {
+  margin: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Structured records: scroll inside the table on narrow screens. */
+.pipeline-table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.pipeline-table-wrapper:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+.pipeline-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.pipeline-table caption {
+  padding-bottom: 0.75rem;
+  color: var(--muted-color);
+  text-align: left;
+}
+
+.pipeline-table th,
+.pipeline-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  vertical-align: top;
+}
+
+.pipeline-table th {
+  background: var(--surface-color);
+  color: var(--accent-color);
+}
+
+.pipeline-table td {
+  overflow-wrap: anywhere;
+}
+
+.pipeline-table .pipeline-text-cell {
+  min-width: 14rem;
+}
+
+/* Insights */
+.pipeline-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+
+.pipeline-metric {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--surface-color);
+}
+
+.pipeline-metric dt {
+  color: var(--muted-color);
+  font-size: 0.85rem;
+}
+
+.pipeline-metric dd {
+  margin: 0.3rem 0 0;
+  color: var(--accent-color);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.pipeline-chart {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0.75rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline-chart-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.pipeline-bar-track {
+  height: 0.65rem;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--surface-color);
+}
+
+.pipeline-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent-color);
+}
+
+.pipeline-note {
+  margin-top: 1rem;
+  color: var(--muted-color);
+  font-size: 0.9rem;
+}
+
+/* Controls and progress feedback */
+.pipeline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.pipeline-actions button {
+  min-height: 44px;
+}
+
+.pipeline-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pipeline-status {
+  margin-top: 0.75rem;
+  color: var(--muted-color);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 399px) {
+  .pipeline-stages,
+  .pipeline-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pipeline-actions button {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .pipeline-stages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pipeline-stage {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
