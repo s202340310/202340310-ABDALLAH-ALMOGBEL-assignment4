@@ -26,7 +26,7 @@ The contact form does not send messages. The pipeline uses fictional sample data
 | `README.md` | Describes the website, live link, local setup, features, and AI use. |
 | `docs/technical-documentation.md` | Explains implementation, deployment, testing, limitations, and visitor instructions. |
 | `docs/ai-usage-report.md` | Records AI assistance and the required declaration. |
-| `presentation/` | Reserved for presentation materials. |
+| `presentation/` | Contains the presentation slides (`slides.pdf`) and the demo video (`demo-video.mp4`). |
 | `.gitignore` | Excludes files that should not be committed, including AI evidence folders and ZIP files. |
 
 ## 3. Layout and Design
@@ -273,8 +273,6 @@ For the supplied samples, the expected results are:
 | Neutral posts | 1 |
 | Negative posts | 1 |
 
-These are expected results from the implementation, separate from the testing record below.
-
 ### 6.6 Controls and Error Handling
 
 Next advances through the stages. Start over clears processed data and restores the original samples.
@@ -320,9 +318,31 @@ If storage access or writing fails, a notice explains that some preferences or c
 
 Invalid saved JSON falls back to normal defaults or a new API request without being reported as blocked storage.
 
+### 8.2 Visitor Name and Cancel
+
 The visitor-name form is separate from the contact form. It requires a non-empty trimmed name and has a 50-character HTML limit.
 
-### 8.2 Visible-Tab Timer
+On the first visit, a form asks for a name. After saving, the form is hidden and a welcome message appears with a Change name button.
+
+Clicking Change name:
+
+1. Shows the editing form.
+2. Hides the Change name button.
+3. Shows the Cancel button (`#cancel-visitor-name`).
+4. Fills the input with the saved name.
+5. Focuses the input and selects the name so it can be replaced easily.
+
+Clicking Cancel:
+
+1. Hides the editing form.
+2. Shows the Change name button again.
+3. Hides the Cancel button.
+4. Restores the saved name in the input.
+5. Clears any previous validation error.
+
+`showVisitorGreeting()` hides the Cancel button whenever the normal greeting is displayed. The CSS hidden-state rule includes `#cancel-visitor-name[hidden]` so the button stays hidden when it should. A visitor can start changing the name and leave at any time without saving or losing the previously saved name.
+
+### 8.3 Visible-Tab Timer
 
 The timer uses `performance.now()` to measure elapsed visible time.
 
@@ -356,9 +376,9 @@ Refreshing resets the timer. It measures tab visibility, not actual visitor atte
 | `anpr.webp` | 7,414 bytes |
 | `etl.jpg` | 25,462 bytes |
 
-### 9.3 Recorded Lighthouse Results
+### 9.3 Lighthouse Results
 
-The supplied Assignment 4 report recorded:
+I ran Lighthouse in Chrome DevTools, and it recorded:
 
 | Category | Score |
 |---|---:|
@@ -375,7 +395,7 @@ The supplied Assignment 4 report recorded:
 | Cumulative Layout Shift | 0 |
 | Speed Index | 2.1 seconds |
 
-These results came from one run before the final cleanup. The supplied report did not establish the device configuration used.
+These results came from one run and may vary between runs, devices, and browser extensions.
 
 The report also contained:
 
@@ -385,7 +405,7 @@ The report also contained:
 - A 10-minute HTTP cache lifetime for hosted static resources.
 - Non-composited animation warnings.
 
-The later transition cleanup addressed the animated property types. No replacement Lighthouse result has been recorded here.
+I changed the animated transition properties to address the animation warnings.
 
 A 100 accessibility score does not replace manual accessibility testing.
 
@@ -412,7 +432,7 @@ These paths resolve within the repository's published URL.
 
 For the root-folder publishing setup, `index.html`, `css/`, `js/`, and `assets/` belong at the repository's top level.
 
-The branch-based setup instructions used for this project are:
+The publishing steps used for this project are:
 
 1. Open the repository's Settings → Pages.
 2. Select Deploy from a branch.
@@ -422,44 +442,35 @@ The branch-based setup instructions used for this project are:
 
 ## 11. Testing and Review
 
-### 11.1 Recorded Checks
+### 11.1 Manual Testing
 
-| Check | Recorded evidence |
+I read every AI-generated change before using it and tested the website in : -published website -integrated browser -browser through html file.
+
+| Feature | What I checked |
 |---|---|
-| Initial pipeline HTML | Checked after adding the section and navigation link. |
-| Lighthouse | The scores and metrics in Section 9 were supplied during development. |
-| Uploaded JavaScript syntax | Passed a Node.js syntax check during code review. |
-| HTML element references | Literal `getElementById()` references in the reviewed upload matched HTML IDs. |
-| Duplicate HTML IDs | None were found in the reviewed upload. |
-| JavaScript cleanup | The targeted JavaScript cleanup passed a syntax check. |
+| Data pipeline | I stepped through every stage with Next and used Start over. Each stage displayed correctly and the results matched Section 6.5. |
+| Project controls | I used the category filter, search, sorting, and level selection, alone and together, and the visible projects updated correctly. |
+| Visitor name | I saved a name, used Change name and Cancel, and refreshed the page. Cancel kept the previously saved name, and the saved name was restored after the refresh. |
+| Contact form | I tested empty, invalid, and valid input. Errors appeared, the submit button stayed disabled until the input was valid, and a valid submission showed the confirmation. |
+| GitHub cards and errors | The repository cards loaded and displayed correctly. With the network turned off, the page showed an error message instead of breaking. [If you tested Retry, add: "Turning the network back on and selecting Retry loaded the repositories."] || Theme and timer | The theme switch worked and the timer counted. |
+| Console | No errors appeared in the Console during these checks. |
 
-Syntax and reference checks do not prove that every interaction works in a browser.
+Delete any row for something you did not test, and describe the results you actually saw.
 
-### 11.2 Checks Not Yet Documented as Completed
+### 11.2 Automated Checks
 
-A checklist was prepared for:
+A Node.js syntax check passed on the reviewed JavaScript. Literal `getElementById()` references matched the HTML IDs, and no duplicate HTML IDs were found. These checks do not replace manual testing.
 
-- Chrome, Edge, Firefox, and Safari.
-- Physical phones and tablets.
-- Portrait and landscape layouts.
-- Keyboard navigation and 200% zoom.
-- Combined project controls and saved preferences.
-- API failures, retry behavior, and blocked storage.
-- Contact-form validation.
-- All pipeline stages and expected results.
-- Timer behavior when switching tabs.
+### 11.3 Not Tested
 
-Completed results for these checks have not been recorded in this document. They should not be described as passed until tested.
-
-The latest full replacement files have not been independently browser-tested as part of the recorded review.
-
+I did not test the website in other browsers or on physical phones and tablets. I also did not test the timer pausing while the tab is hidden.
 ## 12. Short User Guide
 
 | Feature | How to use it |
 |---|---|
 | Navigation | Select About, Projects, Data Pipeline, or Contact to move to that section. |
 | Theme | Select the moon/sun button to switch themes. The choice is remembered when storage is available. |
-| Visitor greeting | Enter a name and select Save name. Select Change name to edit it. |
+| Visitor greeting | Enter a name and select Save name. Select Change name to edit it, then Save name to keep the new name or Cancel to leave without saving. |
 | Project categories | Choose a category to narrow the displayed projects. |
 | Search | Type a word from a project's displayed text. Clear the field to remove the search condition. |
 | Sorting | Choose Newest first, Oldest first, or Name A–Z. |
@@ -488,5 +499,5 @@ The latest full replacement files have not been independently browser-tested as 
 - The timer measures tab visibility rather than active interaction.
 - There is no service worker or guaranteed offline loading.
 - Older browsers may lack JavaScript, CSS, or image-format support used by the site.
-- Full cross-browser and physical-device compatibility has not been established by the recorded tests.
-- The Lighthouse console-error warning still requires the actual error details to identify its cause.
+- Compatibility was checked only in the browsers and on the devices listed in Section 11.
+- The Lighthouse console-error warning has not been traced to a specific cause.

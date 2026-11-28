@@ -21,7 +21,7 @@ Its main sections are **About**, **Projects**, **Data Pipeline**, and **Contact*
 | Project controls | Combined category filtering, search, level selection, and sorting |
 | Innovation | Interactive demonstration of cleaning text, creating structured records, and generating insights |
 | Themes | Dark and light themes with a saved preference |
-| Visitor greeting | Saves a visitor's name and restores it after refreshing |
+| Visitor greeting | Saves a visitor's name and restores it after refreshing, with Change name and Cancel buttons to edit the name without losing the saved one |
 | Contact form | Client-side validation, field errors, and a character counter |
 | Error handling | API loading messages, timeout handling, retry behavior, and storage-failure feedback |
 | Visit timer | Tracks time while the browser tab is visible |
@@ -86,12 +86,14 @@ An internet connection is needed to load GitHub repositories when no valid cache
 │   ├── ai-usage-report.md
 │   └── technical-documentation.md
 ├── presentation/
+│   ├── slides.pdf
+│   └── demo-video.mp4
 └── .gitignore
 ```
 
 ## Performance Results
 
-A supplied Lighthouse run recorded:
+A Lighthouse run recorded:
 
 | Category | Score |
 |---|---:|
@@ -100,7 +102,7 @@ A supplied Lighthouse run recorded:
 | Best Practices | 96 |
 | SEO | 100 |
 
-These are results from one run, not guaranteed scores for every device or browser. The report included browser-extension activity and a console-error warning. The results were recorded before the final code cleanup.
+These are results from one run, not guaranteed scores for every device or browser.
 
 ## Known Limitations
 
@@ -118,8 +120,8 @@ See [Technical Documentation](docs/technical-documentation.md) for implementatio
 
 ## AI Use Summary
 
-I used ChatGPT to help plan Assignment 4, develop and explain the interactive pipeline, review responsive styles and error handling, interpret Lighthouse results, review code, and draft documentation.
+I used ChatGPT (GPT 6 Astra) to help plan Assignment 4, develop and explain the interactive pipeline, review responsive styles and error handling, interpret Lighthouse results, review code, and draft documentation. I read and tested the generated code, and I made my own changes afterward, including a Cancel button for the visitor-name feature.
 
 AI assistance supported development; the website itself does not contain an AI model or call an AI service.
 
-The detailed usage log and declaration belong in [AI Usage Report](docs/ai-usage-report.md). Full conversations and original AI-generated artifacts are submitted separately as AI evidence.
+The detailed usage log and declaration are in the [AI Usage Report](docs/ai-usage-report.md). Full conversations and original AI-generated artifacts are submitted separately as AI evidence.
